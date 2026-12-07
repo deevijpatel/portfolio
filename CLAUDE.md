@@ -30,6 +30,6 @@ Personal portfolio site (React 19 + TypeScript + Vite 6 + Tailwind CSS v4, GSAP 
 
 ## AI Studio leftovers
 
-- `vite.config.ts` contains an AI Studio media plugin and a dev-only `/api/upload-profile` endpoint that writes images into `public/`; nothing uses it.
+- `vite.config.ts` contains an AI Studio media plugin; nothing uses it.
 - `DISABLE_HMR=true` disables HMR and file watching.
 - `GEMINI_API_KEY`/`APP_URL` in `.env.example`, and the `@google/genai`, `express` and `dotenv` dependencies, are unused by `src/`.

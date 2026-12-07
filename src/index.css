@@ -237,7 +237,11 @@ button { cursor: pointer; font: inherit; letter-spacing: inherit; color: inherit
 /* ---------- About ---------- */
 .about { padding-block: var(--section); }
 .about__quote { font-size: var(--text-xl); font-weight: 600; line-height: 1; letter-spacing: -0.04em; max-width: 17ch; }
-.about__story { margin-top: clamp(4rem, 8vw, 8rem); display: grid; gap: 1.4em; max-width: 36em; }
+.about__body { margin-top: clamp(4rem, 8vw, 8rem); display: grid; gap: 3rem var(--gap); align-items: start; }
+.about__portrait { overflow: hidden; max-width: 30rem; }
+.about__portrait img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 12%; filter: grayscale(1) contrast(1.08); transition: filter var(--t-slow) var(--ease-out); }
+.about__portrait:hover img { filter: none; }
+.about__story { display: grid; gap: 1.4em; max-width: 36em; }
 .about__story p:first-child { font-size: var(--text-l); font-weight: 500; line-height: 1.12; letter-spacing: var(--track); max-width: 22ch; }
 .about__traits { margin-top: clamp(4rem, 8vw, 8rem); display: grid; gap: 2rem var(--gap); }
 .about__traits dt { font-weight: 600; }
@@ -251,7 +255,8 @@ button { cursor: pointer; font: inherit; letter-spacing: inherit; color: inherit
   .think__note p { animation: settle var(--t-base) var(--ease-out); }
 }
 @media (min-width: 900px) {
-  .about__story { margin-left: 41.666%; }
+  .about__body { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .about__portrait { width: 82%; }
   .about__traits { grid-template-columns: repeat(3, 1fr); }
   .think__note { margin-left: 41.666%; }
   .think__line { max-width: 26em; }

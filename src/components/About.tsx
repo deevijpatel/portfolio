@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { Settle } from './Type';
+import portrait from '../assets/deevij-patel.jpg';
 import { ABOUT_NARRATIVE, HOW_I_THINK } from '../data/portfolioData';
 import { gsap, useMotion } from '../lib/motion';
 import { playUiSound } from '../utils/sound';
@@ -14,6 +15,9 @@ export function About() {
       opacity: 1, ease: 'none', stagger: 0.1,
       scrollTrigger: { trigger: '.about__quote', start: 'top 80%', end: 'bottom 45%', scrub: true },
     });
+    const reveal = { trigger: '.about__portrait', start: 'top 95%', end: 'top 35%', scrub: true };
+    gsap.fromTo('.about__portrait', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: reveal });
+    gsap.fromTo('.about__portrait img', { scale: 1.2 }, { scale: 1, ease: 'none', scrollTrigger: { ...reveal, end: 'bottom 30%' } });
   });
 
   return (
@@ -25,8 +29,13 @@ export function About() {
           {ABOUT_NARRATIVE.quote.split(' ').map((w, i) => <React.Fragment key={i}><span data-word>{w}</span> </React.Fragment>)}
         </span>
       </p>
-      <div className="about__story">
-        {ABOUT_NARRATIVE.paragraphs.map((p) => <p key={p}>{p}</p>)}
+      <div className="about__body">
+        <div className="about__portrait">
+          <img src={portrait} alt="Portrait of Deevij Patel" width={1200} height={1800} loading="lazy" decoding="async" />
+        </div>
+        <div className="about__story">
+          {ABOUT_NARRATIVE.paragraphs.map((p) => <p key={p}>{p}</p>)}
+        </div>
       </div>
       <dl className="about__traits">
         {ABOUT_NARRATIVE.traits.map((t) => <div key={t.title}><dt>{t.title}</dt><dd>{t.desc}</dd></div>)}
