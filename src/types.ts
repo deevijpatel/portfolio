@@ -27,6 +27,8 @@ export interface ProjectCaseStudy {
   id: string;
   number: string;
   title: string;
+  /** Short name used at display size. */
+  displayTitle: string;
   subtitle: string;
   companyOrProduct: string;
   category: ProjectCategory;
