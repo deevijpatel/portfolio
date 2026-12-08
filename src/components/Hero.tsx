@@ -1,12 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { FlexType } from './Type';
-import { HERO_DATA } from '../data/portfolioData';
+import { PROFILE } from '../data/portfolioData';
 import { FORMS, Form, NumeralField } from '../lib/numeralField';
 import { ScrollTrigger, gsap, prefersReducedMotion, useMotion } from '../lib/motion';
 import { THEME_EVENT } from '../lib/theme';
 import { playUiSound } from '../utils/sound';
 
-/** HERO_DATA.headline, with its three nouns as controls for the numeral field. */
+/** The headline, with its three nouns as controls for the numeral field. */
 const LEAD = 'I work on problems that sit between';
 
 export function Hero() {
@@ -71,10 +71,10 @@ export function Hero() {
       <canvas className="hero__field" ref={canvas} aria-hidden="true" />
       <div className="hero__copy">
         <p className="hero__line">{LEAD} {word('numbers')}, {word('people')} and {word('execution')}.</p>
-        <p className="hero__status">{HERO_DATA.tagline}<br />{HERO_DATA.currentStatus}</p>
+        <p className="hero__status">{PROFILE.roles}<br />{PROFILE.status}</p>
       </div>
       <div className="hero__foot">
-        <a className="hero__cue" href="#work">See the work<span aria-hidden="true" /></a>
+        <a className="hero__cue" href="#allyourss">See what I built<span aria-hidden="true" /></a>
         <h1 className="hero__name"><FlexType text="Deevij Patel" /></h1>
       </div>
     </section>

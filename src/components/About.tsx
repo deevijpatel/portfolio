@@ -1,61 +1,61 @@
-import React, { useRef, useState } from 'react';
-import { Settle } from './Type';
+import React, { useRef } from 'react';
 import portrait from '../assets/deevij-patel.jpg';
-import { ABOUT_NARRATIVE, HOW_I_THINK } from '../data/portfolioData';
-import { gsap, useMotion } from '../lib/motion';
-import { playUiSound } from '../utils/sound';
+import { PROFILE, SKILLS, TOOLS } from '../data/portfolioData';
+import { gsap, useInView, useMotion } from '../lib/motion';
+
+/** A table tennis rally, for the tournament winner. */
+function Rally() {
+  const ref = useRef<HTMLDivElement>(null);
+  useInView(ref);
+  return (
+    <div className="rally" ref={ref}>
+      <div className="rally__table" aria-hidden="true"><i className="rally__net" /><span className="rally__x"><i className="rally__ball" /></span></div>
+      <p>Also: Masters’ Union table tennis champion, 2026</p>
+    </div>
+  );
+}
+
+const Row = ({ items, className }: { items: string[]; className: string }) => (
+  <ul className={className}>{items.map((s) => <li key={s}>{s}</li>)}</ul>
+);
 
 export function About() {
   const root = useRef<HTMLElement>(null);
-  const [step, setStep] = useState(0);
-  const thought = HOW_I_THINK[step];
 
   useMotion(root, () => {
     gsap.fromTo('.about__quote [data-word]', { opacity: 0.14 }, {
       opacity: 1, ease: 'none', stagger: 0.1,
-      scrollTrigger: { trigger: '.about__quote', start: 'top 80%', end: 'bottom 45%', scrub: true },
+      scrollTrigger: { trigger: '.about__top', start: 'top 75%', end: 'top 5%', scrub: true },
     });
     const reveal = { trigger: '.about__portrait', start: 'top 95%', end: 'top 35%', scrub: true };
     gsap.fromTo('.about__portrait', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: reveal });
     gsap.fromTo('.about__portrait img', { scale: 1.2 }, { scale: 1, ease: 'none', scrollTrigger: { ...reveal, end: 'bottom 30%' } });
+    const strip = { trigger: '.strip', start: 'top bottom', end: 'bottom top', scrub: 0.4 };
+    const spare = (i: number, el: HTMLElement) => -Math.max(0, el.scrollWidth - innerWidth);
+    gsap.fromTo('.strip__row--a', { x: 0 }, { x: spare, ease: 'none', scrollTrigger: { ...strip, invalidateOnRefresh: true } });
+    gsap.fromTo('.strip__row--b', { x: spare }, { x: 0, ease: 'none', scrollTrigger: { ...strip, invalidateOnRefresh: true } });
   });
 
   return (
-    <section className="about wrap" id="about" tabIndex={-1} aria-labelledby="about-title" ref={root}>
+    <section className="about" id="about" tabIndex={-1} aria-labelledby="about-title" ref={root}>
       <h2 id="about-title" className="sr-only">About me</h2>
-      <p className="about__quote">
-        <span className="sr-only">{ABOUT_NARRATIVE.quote}</span>
-        <span aria-hidden="true">
-          {ABOUT_NARRATIVE.quote.split(' ').map((w, i) => <React.Fragment key={i}><span data-word>{w}</span> </React.Fragment>)}
-        </span>
-      </p>
-      <div className="about__body">
+      <div className="about__top wrap">
         <div className="about__portrait">
           <img src={portrait} alt="Portrait of Deevij Patel" width={1200} height={1800} loading="lazy" decoding="async" />
         </div>
-        <div className="about__story">
-          {ABOUT_NARRATIVE.paragraphs.map((p) => <p key={p}>{p}</p>)}
-        </div>
-      </div>
-      <dl className="about__traits">
-        {ABOUT_NARRATIVE.traits.map((t) => <div key={t.title}><dt>{t.title}</dt><dd>{t.desc}</dd></div>)}
-      </dl>
-      <div className="think">
-        <h3 className="display display--s"><Settle text="How I think" /></h3>
-        <p className="think__line">
-          {HOW_I_THINK.map((t, i) => (
-            <React.Fragment key={t.number}>
-              <button type="button" className="mark" aria-pressed={i === step} aria-controls="thought" onClick={() => { playUiSound('tick'); setStep(i); }}>
-                {t.title}.
-              </button>{' '}
-            </React.Fragment>
-          ))}
+        <p className="about__quote">
+          <span className="sr-only">{PROFILE.quote}</span>
+          <span aria-hidden="true">
+            {PROFILE.quote.split(' ').map((w, i) => <React.Fragment key={i}><span data-word>{w}</span> </React.Fragment>)}
+          </span>
         </p>
-        <div className="think__note" id="thought" aria-live="polite">
-          <p key={`s${step}`}>{thought.statement}</p>
-          <p key={`e${step}`}>{thought.elaboration}</p>
-        </div>
       </div>
+      <div className="strip">
+        <h3 className="sr-only">Skills and tools</h3>
+        <Row items={SKILLS} className="strip__row strip__row--a" />
+        <Row items={TOOLS} className="strip__row strip__row--b" />
+      </div>
+      <div className="wrap"><Rally /></div>
     </section>
   );
 }

@@ -4,9 +4,9 @@ import { useTheme } from '../lib/theme';
 import { playUiSound, toggleSound } from '../utils/sound';
 
 const LINKS = [
+  ['allyourss', 'Allyourss'],
   ['work', 'Work'],
   ['about', 'About'],
-  ['expertise', 'Expertise'],
   ['experience', 'Experience'],
   ['contact', 'Contact'],
 ];

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { FlexType } from './Type';
-import { HERO_DATA } from '../data/portfolioData';
+import { PROFILE } from '../data/portfolioData';
 import { scrollToTarget, useMagnetic } from '../lib/motion';
 import { playUiSound } from '../utils/sound';
 
@@ -30,7 +30,7 @@ export function Contact() {
   const copy = async () => {
     playUiSound('click');
     try {
-      await navigator.clipboard.writeText(HERO_DATA.email);
+      await navigator.clipboard.writeText(PROFILE.email);
       setCopied('Copied');
     } catch {
       setCopied('Copy failed. Select the address instead.');
@@ -40,15 +40,15 @@ export function Contact() {
   return (
     <footer className="contact" id="contact" tabIndex={-1} aria-labelledby="contact-title">
       <h2 id="contact-title" className="contact__title">
-        <a href={`mailto:${HERO_DATA.email}`} data-cursor="Write to me"><FlexType text="Let’s talk" /></a>
+        <a href={`mailto:${PROFILE.email}`} data-cursor="Write to me"><FlexType text="Let’s talk" /></a>
       </h2>
       <div className="contact__row">
         <div className="contact__links">
-          <a ref={email} className="contact__link" href={`mailto:${HERO_DATA.email}`}>{HERO_DATA.email}</a>
-          <a ref={linkedin} className="contact__link" href={HERO_DATA.linkedin} target="_blank" rel="noreferrer">LinkedIn<span className="sr-only"> (opens in a new tab)</span></a>
+          <a ref={email} className="contact__link" href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
+          <a ref={linkedin} className="contact__link" href={PROFILE.linkedin} target="_blank" rel="noreferrer">LinkedIn<span className="sr-only"> (opens in a new tab)</span></a>
         </div>
         <div className="contact__side">
-          <p>{HERO_DATA.currentStatus}</p>
+          <p>{PROFILE.status}</p>
           <p>{time} in India</p>
           <p><button type="button" onClick={copy}>Copy email</button> <span role="status">{copied}</span></p>
         </div>

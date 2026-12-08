@@ -5,14 +5,14 @@ import { Hero } from './components/Hero';
 import { Work } from './components/Work';
 import { Figures } from './components/Figures';
 import { About } from './components/About';
-import { Expertise } from './components/Expertise';
+import { Venture } from './components/Venture';
 import { Experience } from './components/Experience';
 import { Contact } from './components/Contact';
 import { CaseStudy } from './components/CaseStudy';
 import { Cursor } from './components/Cursor';
 import { EASE, ScrollTrigger, gsap, prefersReducedMotion, scrollToTarget, useSmoothScroll } from './lib/motion';
 import { caseFromHash, sectionFromHash } from './lib/router';
-import { SELECTED_PROJECTS } from './data/portfolioData';
+import { PROJECTS } from './data/portfolioData';
 
 const HOME_TITLE = 'Deevij Patel — Finance, Strategy & Operations';
 
@@ -21,12 +21,12 @@ export default function App() {
   const shown = useRef(caseId);
   const homeScroll = useRef(0);
   const wipe = useRef<HTMLDivElement>(null);
-  const project = SELECTED_PROJECTS.find((p) => p.id === caseId);
+  const project = PROJECTS.find((p) => p.id === caseId);
 
   useSmoothScroll();
 
   useEffect(() => {
-    document.title = project ? `${project.displayTitle} — Deevij Patel` : HOME_TITLE;
+    document.title = project ? `${project.title} — Deevij Patel` : HOME_TITLE;
   }, [project]);
 
   useEffect(() => {
@@ -111,7 +111,7 @@ export default function App() {
 
   const skip = (e: React.MouseEvent) => {
     e.preventDefault();
-    const target = document.querySelector<HTMLElement>(project ? '[data-page-title]' : '#work');
+    const target = document.querySelector<HTMLElement>(project ? '[data-page-title]' : '#allyourss');
     if (!target) return;
     scrollToTarget(target, true);
     target.focus({ preventScroll: true });
@@ -119,7 +119,7 @@ export default function App() {
 
   return (
     <>
-      <a className="skip" href="#work" onClick={skip}>Skip to content</a>
+      <a className="skip" href="#allyourss" onClick={skip}>Skip to content</a>
       <Header onCase={!!project} />
       <main key={caseId ?? 'home'}>
         {project ? (
@@ -127,10 +127,10 @@ export default function App() {
         ) : (
           <>
             <Hero />
+            <Venture />
             <Work />
             <Figures />
             <About />
-            <Expertise />
             <Experience />
           </>
         )}

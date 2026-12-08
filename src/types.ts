@@ -1,75 +1,24 @@
-export type ProjectCategory = 
-  | 'Product / Builder'
-  | 'Finance / Analytics'
-  | 'Operations / Client Management'
-  | 'Research / Finance';
-
-export interface StatItem {
-  label: string;
-  value: string;
-  context: string;
-}
-
-export interface CaseStudySections {
-  overview: string;
-  problem: string;
-  role: string;
-  approach: string[];
-  output: string[];
-  learned: string[];
-  evidence: {
-    verifiedMetrics?: Array<{ label: string; value: string; note: string }>;
-    documentsOrLinks?: Array<{ title: string; url?: string; note: string }>;
-  };
-}
-
-export interface ProjectCaseStudy {
-  id: string;
-  number: string;
-  title: string;
-  /** Short name used at display size. */
-  displayTitle: string;
-  subtitle: string;
-  companyOrProduct: string;
-  category: ProjectCategory;
-  positioning: string;
-  cardCopy: string;
-  websiteUrl?: string;
-  stats?: StatItem[];
-  sections: CaseStudySections;
-  interactiveType: 'receiptwise' | 'tresvista' | '32bytes' | 'research';
-  tags: string[];
-}
-
-export interface ProofPoint {
+export interface Stat {
   value: string;
   label: string;
-  sublabel: string;
-  verificationSource: string;
 }
 
-export interface ThoughtPrinciple {
-  number: string;
+export interface Project {
+  id: 'allyourss' | 'tresvista' | '32bytes' | 'meds2village' | 'research';
   title: string;
-  statement: string;
-  elaboration: string;
+  /** One short sentence. The artwork and numbers do the rest. */
+  line: string;
+  /** The first stat is the one shown on the home page. */
+  stats: Stat[];
+  did: string[];
 }
 
-export interface ExperienceItem {
-  id: string;
-  organization: string;
-  role: string;
+export interface TimelineItem {
+  name: string;
+  note: string;
   period: string;
-  type: 'experience' | 'education';
-  summary: string;
-  bulletPoints: string[];
-  badge?: string;
-}
-
-export interface ValueAddArea {
-  id: string;
-  title: string;
-  shortDesc: string;
-  points: string[];
-  icon: string;
+  /** Decimal years. Where the resume gives only years, the bar runs from year to year. */
+  from: number;
+  to: number;
+  highlight?: boolean;
 }
