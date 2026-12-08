@@ -1,90 +1,87 @@
-import { Project, Stat, TimelineItem } from '../types';
+import bytes32 from '../assets/logos/32bytes.jpg';
+import allyourss from '../assets/logos/allyourss.png';
+import christ from '../assets/logos/christ.png';
+import donBosco from '../assets/logos/don-bosco.png';
+import mastersUnion from '../assets/logos/masters-union.png';
+import skipper from '../assets/logos/skipper.png';
+import tresvista from '../assets/logos/tresvista.svg';
+import { Chapter, Place, Project } from '../types';
 
 // Facts and figures here follow the resume. Keep it that way: no invented numbers.
 
 export const PROFILE = {
-  roles: 'Co-founder, Allyourss',
-  status: 'Open to Founder’s Office and strategy roles',
   email: 'deevij.patel2027@mastersunion.org',
   linkedin: 'https://www.linkedin.com/in/deevijpatel',
-  quote: 'I like solving business problems where finance, strategy and execution meet.',
+  roles: ['Dropshipping Co-Founder', 'Fund Finance Analyst', 'Strategy and Operations', 'Automation Lead'],
+  intro: [
+    { title: 'Hi, I’m Deevij Patel', text: 'I work between numbers, people and execution.' },
+    { title: 'For finance teams', text: 'Reporting on a $20B+ portfolio. Rated in the top 1%.' },
+    { title: 'For founders', text: 'I built a brand to ₹2L+ in two months.' },
+  ],
 };
+
+/** Logos are each organisation's own, on a tint of its colour. Meds2Village has none, so its name is set in type. */
+export const PLACES: Place[] = [
+  { name: 'Allyourss', logo: allyourss, tint: '#e3eddc' },
+  { name: 'TresVista', logo: tresvista, tint: '#dbe9ff' },
+  { name: '32bytes', logo: bytes32, tint: '#fff3b8' },
+  { name: 'Masters’ Union', logo: mastersUnion, tint: '#000000' },
+  { name: 'Skipper Limited', logo: skipper, tint: '#cdeaf7' },
+  { name: 'Christ University', logo: christ, tint: '#fff1d6' },
+  { name: 'Don Bosco School, Park Circus', logo: donBosco, tint: '#ffdfe0' },
+  { name: 'Meds2Village', tint: '#c9f2d8' },
+];
 
 export const PROJECTS: Project[] = [
   {
-    id: 'allyourss',
-    title: 'Allyourss',
-    line: 'The dropshipping brand I co-founded, selling organic wellness and bath care.',
-    stats: [
-      { value: '₹2L+', label: 'revenue in two months' },
-      { value: '46%', label: 'gross margin' },
-      { value: '10+', label: 'products' },
-    ],
-    did: ['Built the website.', 'Ran Meta ads.', 'Opened pop-up stalls.'],
+    id: 'allyourss', title: 'Allyourss', line: 'A dropshipping brand, built from zero.', role: 'Co-founder', year: '2026', focus: ['Founder’s Office'],
+    stats: [{ value: '₹2L+', label: 'revenue' }, { value: '2', label: 'months' }, { value: '46%', label: 'gross margin' }, { value: '10+', label: 'products' }],
   },
   {
-    id: 'tresvista',
-    title: 'TresVista',
-    line: 'Financial reporting for a $20B+ private equity portfolio.',
-    stats: [
-      { value: 'Top 1%', label: 'of my department' },
-      { value: '30%', label: 'more efficient with Canoe' },
-      { value: '20%', label: 'faster through automation' },
-    ],
-    did: ['Reported on 6+ funds and 50+ SPVs.', 'Hit 100% reporting compliance.', 'Extended a client by 1.5 years.'],
+    id: 'tresvista', title: 'TresVista', line: 'Keeping a $20B+ portfolio in order.', role: 'Analyst II, CFO office', year: '2023–25', focus: ['Finance'],
+    stats: [{ value: 'Top 1%', label: 'of the department' }, { value: '6+', label: 'funds' }, { value: '50+', label: 'SPVs' }, { value: '100%', label: 'reporting compliance' }],
   },
   {
-    id: '32bytes',
-    title: '32bytes',
-    line: 'Client delivery at a creative agency.',
-    stats: [
-      { value: '25%', label: 'faster turnaround' },
-      { value: '30%', label: 'fewer escalations' },
-      { value: '15%', label: 'revenue growth, Loudon Star Realty' },
-    ],
-    did: ['Led 4+ key clients.', 'Raised retention by 10%.', 'Added ₹2L+ in revenue.'],
+    id: '32bytes', title: '32bytes', line: 'Untangling delivery at an agency.', role: 'Client servicing and operations', year: '2025–26', focus: ['Founder’s Office'],
+    stats: [{ value: '25%', label: 'faster turnaround' }, { value: '30%', label: 'fewer escalations' }, { value: '10%', label: 'better retention' }, { value: '15%', label: 'growth, Loudon Star Realty' }],
   },
   {
-    id: 'meds2village',
-    title: 'Meds2Village',
-    line: 'I founded a drive that takes surplus medicine to people who need it.',
-    stats: [
-      { value: '1000+', label: 'patients reached' },
-      { value: '20+', label: 'medical camps' },
-      { value: '60%', label: 'less medicine wasted' },
-    ],
-    did: ['Collected surplus medicine.', 'Worked with doctors across Kolkata.'],
+    id: 'automation', title: 'Fund automation', line: 'Letting the spreadsheets run themselves.', role: 'Automation lead and analyst', year: '2024–25', focus: ['Finance', 'Founder’s Office'],
+    stats: [{ value: '20%', label: 'faster turnaround' }, { value: '$10B+', label: 'fund, expenses' }, { value: '$4B+', label: 'fund, look-through tests' }],
   },
   {
-    id: 'research',
-    title: 'Green accounts',
-    line: 'Does green accounting pay? My published study of Indian oil.',
-    stats: [
-      { value: '63', label: 'observations' },
-      { value: '7', label: 'companies' },
-      { value: '9', label: 'years of data' },
-    ],
-    did: ['Found no significant effect on profit.', 'Published in YMER, May 2023.'],
+    id: 'meds2village', title: 'Meds2Village', line: 'Spare medicine, sent where it’s needed.', role: 'Founder', year: '2018–20', focus: ['Founder’s Office'],
+    stats: [{ value: '1000+', label: 'patients' }, { value: '20+', label: 'medical camps' }, { value: '60%', label: 'less medicine wasted' }],
+  },
+  {
+    id: 'research', title: 'Green accounts', line: 'Does green accounting pay? I published the answer.', role: 'Author, YMER', year: '2023', focus: ['Finance'],
+    stats: [{ value: '63', label: 'observations' }, { value: '7', label: 'oil companies' }, { value: '9', label: 'years' }],
   },
 ];
 
-export const FIGURES: Stat[] = [
-  { value: '$20B+', label: 'portfolio reported' },
-  { value: 'Top 1%', label: 'analyst at TresVista' },
-  { value: '₹2L+', label: 'Allyourss revenue' },
-  { value: '9.01', label: 'CGPA at Christ University' },
+export const JOURNEY: Chapter[] = [
+  { role: 'Co-founder', place: 'Allyourss', city: 'Gurugram', years: '2026' },
+  { role: 'Technology and Business Management', place: 'Masters’ Union', city: 'Gurugram', years: '2026–27' },
+  { role: 'Client Servicing and Operations', place: '32bytes', city: 'Kolkata', years: '2025–26' },
+  { role: 'Analyst II, CFO Office', place: 'TresVista', city: 'Bengaluru', years: '2023–25' },
+  { role: 'Finance and Banking Intern', place: 'Skipper', city: 'Kolkata', years: '2022' },
+  { role: 'BBA Finance, 9.01 CGPA', place: 'Christ University', city: 'Bengaluru', years: '2020–23' },
+  { role: 'Founder', place: 'Meds2Village', city: 'Kolkata', years: '2018–20' },
 ];
 
-export const SKILLS = ['Growth', 'Expansion', 'Investment', 'Automation', 'Decisions'];
-export const TOOLS = ['Excel', 'PitchBook', 'FactSet', 'Bloomberg', 'Tracxn', 'Concur', 'Canoe', 'QuickBooks'];
+export const TOOLS = ['Excel', 'PitchBook', 'FactSet', 'Bloomberg', 'Tracxn', 'Source Scrub', 'Concur', 'Canoe', 'QuickBooks', 'Bill.com'];
 
-export const TIMELINE: TimelineItem[] = [
-  { name: 'Allyourss', note: 'Co-founder', period: 'Jun – Oct 2026', from: 2026.42, to: 2026.83, highlight: true },
-  { name: 'Masters’ Union', note: 'PGP, technology and business', period: '2026 – 2027', from: 2026, to: 2027 },
-  { name: '32bytes', note: 'Client servicing and operations', period: 'Aug 2025 – Mar 2026', from: 2025.58, to: 2026.25 },
-  { name: 'TresVista', note: 'Analyst II, CFO office', period: 'Sep 2023 – Apr 2025', from: 2023.67, to: 2025.33 },
-  { name: 'Skipper', note: 'Finance intern', period: 'May – Jul 2022', from: 2022.33, to: 2022.58 },
-  { name: 'Christ University', note: 'BBA Finance', period: '2020 – 2023', from: 2020, to: 2023 },
-  { name: 'Meds2Village', note: 'Founder', period: 'Jan 2018 – Mar 2020', from: 2018, to: 2020.25 },
-  { name: 'Don Bosco', note: 'School', period: '2016 – 2020', from: 2016, to: 2020 },
+/** Hubs and what hangs off them in the skill graph. */
+export const SKILLS: Record<string, string[]> = {
+  Finance: ['Fund accounting', 'NAV packages', 'Budgets', 'Bloomberg', 'FactSet', 'Excel'],
+  Strategy: ['Growth strategy', 'Expansion', 'Investment analysis', 'PitchBook', 'Tracxn'],
+  Operations: ['Automation', 'KPI dashboards', 'SAP', 'Concur', 'Canoe'],
+  Founding: ['Meta ads', 'Pop-up stalls', 'Website', 'Decisions'],
+};
+
+export const ANSWERS = [
+  { ask: 'Why hire you for finance?', words: ['finance', 'fund', 'analyst', 'tresvista', 'money'], reply: 'I reported on a $20B+ portfolio and was rated in the top 1%.' },
+  { ask: 'Why hire you for a Founder’s Office?', words: ['founder', 'chief', 'staff', 'office', 'strategy', 'operations', '32bytes'], reply: 'I’ve founded, sold and run delivery: ₹2L+ in two months, 25% faster turnaround.' },
+  { ask: 'What is Allyourss?', words: ['allyourss', 'dropship', 'brand', 'business', 'startup'], reply: 'My dropshipping brand for organic wellness and bath care. 46% gross margin.' },
+  { ask: 'What do you do for fun?', words: ['fun', 'hobby', 'sport', 'tennis', 'free'], reply: 'Table tennis. I won the Masters’ Union tournament in 2026.' },
 ];

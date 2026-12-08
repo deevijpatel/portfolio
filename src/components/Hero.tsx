@@ -1,82 +1,40 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { FlexType } from './Type';
+import React, { useEffect, useState } from 'react';
+import { Avatar } from './Avatar';
+import { Icon } from './Icon';
+import { Vapor } from './Vapor';
+import { Weather } from './Weather';
 import { PROFILE } from '../data/portfolioData';
-import { FORMS, Form, NumeralField } from '../lib/numeralField';
-import { ScrollTrigger, gsap, prefersReducedMotion, useMotion } from '../lib/motion';
-import { THEME_EVENT } from '../lib/theme';
-import { playUiSound } from '../utils/sound';
-
-/** The headline, with its three nouns as controls for the numeral field. */
-const LEAD = 'I work on problems that sit between';
+import { prefersReducedMotion } from '../lib/motion';
 
 export function Hero() {
-  const root = useRef<HTMLElement>(null);
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const field = useRef<NumeralField | null>(null);
-  const timers = useRef<number[]>([]);
-  const [form, setForm] = useState<Form>('numbers');
-
-  const show = (next: Form) => { setForm(next); field.current?.setForm(next); };
-  const choose = (next: Form) => {
-    timers.current.forEach(clearTimeout);
-    if (next === form) return;
-    playUiSound('pop');
-    show(next);
-  };
+  const [open, setOpen] = useState(0);
+  const [touched, setTouched] = useState(false);
 
   useEffect(() => {
-    const el = canvas.current!;
-    const hero = root.current!;
-    const still = prefersReducedMotion();
-    const f = (field.current = new NumeralField(el, still));
-    const resize = new ResizeObserver(() => f.resize());
-    const seen = new IntersectionObserver(([e]) => f.setVisible(e.isIntersecting));
-    const move = (e: PointerEvent) => f.setPointer({ x: e.clientX, y: e.clientY });
-    const leave = () => f.setPointer(null);
-    const recolor = () => f.recolor();
-    resize.observe(el);
-    seen.observe(el);
-    hero.addEventListener('pointermove', move, { passive: true });
-    hero.addEventListener('pointerleave', leave);
-    hero.addEventListener('pointercancel', leave);
-    window.addEventListener(THEME_EVENT, recolor);
-    // Tell the sentence once, then rest until asked.
-    if (!still) timers.current = [4600, 7800].map((ms, i) => window.setTimeout(() => show(FORMS[i + 1]), ms));
-    return () => {
-      timers.current.forEach(clearTimeout);
-      resize.disconnect();
-      seen.disconnect();
-      hero.removeEventListener('pointermove', move);
-      hero.removeEventListener('pointerleave', leave);
-      hero.removeEventListener('pointercancel', leave);
-      window.removeEventListener(THEME_EVENT, recolor);
-      f.destroy();
-    };
-  }, []);
-
-  useMotion(root, () => {
-    const scrub = { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true };
-    ScrollTrigger.create({ ...scrub, onUpdate: (self) => field.current?.setScatter(self.progress) });
-    gsap.to('.hero__copy', { yPercent: -60, ease: 'none', scrollTrigger: scrub });
-  });
-
-  const word = (f: Form) => (
-    <button type="button" className="mark" aria-pressed={form === f} onClick={() => choose(f)} onPointerEnter={(e) => e.pointerType === 'mouse' && choose(f)}>
-      {f}
-    </button>
-  );
+    if (touched || prefersReducedMotion()) return;
+    const id = window.setInterval(() => setOpen((n) => (n + 1) % PROFILE.intro.length), 5000);
+    return () => clearInterval(id);
+  }, [touched]);
 
   return (
-    <section className="hero" id="top" tabIndex={-1} ref={root}>
-      <canvas className="hero__field" ref={canvas} aria-hidden="true" />
-      <div className="hero__copy">
-        <p className="hero__line">{LEAD} {word('numbers')}, {word('people')} and {word('execution')}.</p>
-        <p className="hero__status">{PROFILE.roles}<br />{PROFILE.status}</p>
+    <section className="hero" id="home" tabIndex={-1}>
+      <Weather />
+      <div className="hero__left">
+        <h1><span className="sr-only">Deevij Patel: {PROFILE.roles.join(', ')}</span><Vapor phrases={PROFILE.roles} /></h1>
+        <div className="hero__buttons">
+          <a className="btn btn--liquid" href="#about"><span>About me</span></a>
+          <a className="btn btn--shine" href="#work">See my work <Icon name="out" /></a>
+        </div>
       </div>
-      <div className="hero__foot">
-        <a className="hero__cue" href="#allyourss">See what I built<span aria-hidden="true" /></a>
-        <h1 className="hero__name"><FlexType text="Deevij Patel" /></h1>
-      </div>
+      <Avatar />
+      <ul className="hero__intro">
+        {PROFILE.intro.map((item, i) => (
+          <li key={item.title} className={open === i ? 'is-open' : ''}>
+            <button type="button" aria-expanded={open === i} onClick={() => { setTouched(true); setOpen(i); }}>{item.title}</button>
+            <div className="fold" inert={open !== i}><p>{item.text}</p></div>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

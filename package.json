@@ -11,8 +11,9 @@
     "lint": "tsc --noEmit"
   },
   "dependencies": {
-    "@fontsource-variable/bricolage-grotesque": "^5.3.1",
+    "@fontsource-variable/tiktok-sans": "^5.3.1",
     "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/reenie-beanie": "^5.3.1",
     "@google/genai": "^2.4.0",
     "@tailwindcss/vite": "^4.1.14",
     "@vitejs/plugin-react": "^5.0.4",

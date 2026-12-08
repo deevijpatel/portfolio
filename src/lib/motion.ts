@@ -5,17 +5,10 @@ import Lenis from 'lenis';
 
 gsap.registerPlugin(ScrollTrigger);
 
-/** Motion tokens. The CSS equivalents live in index.css as --t-* and --ease-*. */
-export const DUR = { quick: 0.25, base: 0.6, slow: 0.9 };
-export const EASE = { out: 'power4.out', inOut: 'power4.inOut', spring: 'elastic.out(1, 0.45)' };
-
 const matches = (query: string) => window.matchMedia(query).matches;
 export const prefersReducedMotion = () => matches('(prefers-reduced-motion: reduce)');
-export const hasFinePointer = () => matches('(hover: hover) and (pointer: fine)');
 
 let lenis: Lenis | null = null;
-
-export const pauseScroll = (paused: boolean) => (paused ? lenis?.stop() : lenis?.start());
 
 export function scrollToTarget(target: number | HTMLElement, immediate = false) {
   if (lenis) {
@@ -84,34 +77,6 @@ export function useInView(ref: RefObject<Element | null>, rootMargin = '0px 0px 
     observer.observe(el);
     return () => observer.disconnect();
   }, [ref, rootMargin]);
-}
-
-/** Pulls an element toward the pointer, then springs it home. */
-export function useMagnetic(ref: RefObject<HTMLElement | null>, strength = 0.22) {
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || !hasFinePointer() || prefersReducedMotion()) return;
-    const move = (e: PointerEvent) => {
-      const x = Number(gsap.getProperty(el, 'x'));
-      const y = Number(gsap.getProperty(el, 'y'));
-      const r = el.getBoundingClientRect();
-      gsap.to(el, {
-        x: (e.clientX - (r.left - x + r.width / 2)) * strength,
-        y: (e.clientY - (r.top - y + r.height / 2)) * strength,
-        duration: DUR.base,
-        ease: EASE.out,
-        overwrite: true,
-      });
-    };
-    const leave = () => gsap.to(el, { x: 0, y: 0, duration: 1.1, ease: EASE.spring, overwrite: true });
-    el.addEventListener('pointermove', move);
-    el.addEventListener('pointerleave', leave);
-    return () => {
-      el.removeEventListener('pointermove', move);
-      el.removeEventListener('pointerleave', leave);
-      gsap.killTweensOf(el);
-    };
-  }, [ref, strength]);
 }
 
 export { gsap, ScrollTrigger };

@@ -53,8 +53,17 @@ At 390px: no horizontal overflow, h1 36.4px, hero stacks, navigation becomes a m
 - Magnetic buttons, image distortion, scroll-velocity effects and marquees were not observed.
 - Every hover exit state, 1920/768/360 layouts and all case pages were not inspected.
 
+## Second pass, 2026-12-08
+
+- Dock: a centred glass pill (blur 40px, saturate 2) with icons only over the hero; labels open below it or on hover. A black 52px pill with a dot-matrix arrow sits beside it.
+- Hero: role headline and two pills (liquid fill, moving border) left, line-art bust centre, three-item accordion right, sky weather behind.
+- Logos: a row of black circles, smallest in the middle, drifting.
+- Component wall: bordered wash tiles with white cards and replay buttons (receipt printer, liquid gauge, OTP sphere, charts, agent lanes).
+- Work: filter pills with counts and a Showcase / Grid / Deck switch.
+- Then: an ask box with a turning glow, a photo mosaic with flickering tiles, a journey table, a 3D node graph, a handwritten closing line with character art, and a cropped wordmark.
+
 ## What we take, and what is ours
 
-Taken as principles: monochrome with one rare accent, tight grotesque type, vapor-like letter motion, hairline frame, section indicator, light/dark reveal, cropped footer wordmark, a hero that is different each time.
+Taken, at the owner's request: section order, palette, type and the micro-animations above. All of it is rebuilt from what was seen; no code, pictures or copy are reused.
 
-Ours: the numeral field, the ledger language, oversized type, cursor, magnetic links, case study structure and all content. These are enhancements, not reference findings.
+Ours: the portrait drawing, the Allyourss scroll story, every widget's subject, the numeral field and all content.

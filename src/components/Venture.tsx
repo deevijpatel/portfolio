@@ -1,9 +1,6 @@
 import React, { useRef } from 'react';
 import { Products } from './Products';
-import { PROJECTS } from '../data/portfolioData';
 import { gsap, useMotion } from '../lib/motion';
-import { caseHref } from '../lib/router';
-import { playUiSound } from '../utils/sound';
 
 const BOTTLE = 'M70 130 Q70 100 100 100 H200 Q230 100 230 130 V500 H70 Z';
 const rupees = new Intl.NumberFormat('en-IN');
@@ -11,7 +8,6 @@ const rupees = new Intl.NumberFormat('en-IN');
 /** Allyourss, told by scrolling: the shelf fills, the stock sells, the margin remains. Static under reduced motion. */
 export function Venture() {
   const root = useRef<HTMLElement>(null);
-  const project = PROJECTS[0];
 
   useMotion(root, () => {
     const el = root.current!;
@@ -24,8 +20,8 @@ export function Venture() {
     const finalPercent = percent.textContent;
     const state = { money: 0, percent: 0 };
 
-    gsap.fromTo($('.shelf__item svg'), { yPercent: -420, rotate: (i) => (i % 2 ? 40 : -40) }, {
-      yPercent: 0, rotate: 0, ease: 'bounce.out', stagger: 0.12, duration: 1,
+    gsap.fromTo($('.shelf__item svg'), { yPercent: -320, opacity: 0, rotate: (i) => (i % 2 ? 40 : -40) }, {
+      yPercent: 0, opacity: 1, rotate: 0, ease: 'bounce.out', stagger: 0.12, duration: 1,
       scrollTrigger: { trigger: el, start: 'top 55%', end: 'top -55%', scrub: 0.4 },
     });
 
@@ -58,9 +54,8 @@ export function Venture() {
   return (
     <section className="venture" id="allyourss" tabIndex={-1} aria-labelledby="venture-title" ref={root}>
       <div className="venture__stage">
-        <a className="venture__link" href={caseHref(project.id)} onClick={() => playUiSound('open')}>See the case<span className="sr-only">: Allyourss</span></a>
         <div className="venture__scene">
-          <h2 className="venture__title" id="venture-title">{project.title}</h2>
+          <h2 className="venture__title" id="venture-title">Allyourss</h2>
           <p className="venture__line">The dropshipping brand I co‑founded.</p>
         </div>
         <div className="venture__scene venture__scene--channels">

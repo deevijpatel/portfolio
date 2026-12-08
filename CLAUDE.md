@@ -16,14 +16,14 @@ Personal portfolio site (React 19 + TypeScript + Vite 6 + Tailwind CSS v4, GSAP 
 
 ## Architecture
 
-- **Content lives in data, not components.** `src/data/portfolioData.ts` holds nearly all copy, typed by `src/types.ts`. Edit text there. Never invent achievements.
-- **Routing.** `src/lib/router.ts` uses the hash: `#/work/:id` is a case page, `#section` is an anchor. `src/App.tsx` intercepts in-page links, runs the six-bar wipe, and restores home scroll on Back.
-- **Motion.** All of it goes through `src/lib/motion.ts`: GSAP + ScrollTrigger for scrubbed work (`useMotion`, which handles reduced motion, breakpoints and cleanup), Lenis for smooth scroll, and `useInView`, which adds `is-in` so CSS can run entrances. Do not add a second animation library.
-- **Hero.** `src/lib/numeralField.ts` draws a canvas of digits that assembles into a chart, people or an arrow. The nouns in the hero sentence switch it. It sleeps when still or off screen.
-- **Adding a project.** Extend `interactiveType` in `types.ts`, add artwork in `ProjectArt.tsx`, and a `.panel--<type>` colour rule in `index.css`.
-- **Styling.** Design and motion tokens are at the top of `src/index.css`, followed by one block per section. Monochrome plus one lime marker (`--mark`); dark theme via `data-theme` on `<html>`, set before paint in `index.html`. The main breakpoint is 900px, in both CSS and JS.
+- **Content lives in data, not components.** `src/data/portfolioData.ts` holds most copy, typed by `src/types.ts`, and follows the owner's resume. Never invent achievements. A few resume figures are repeated as labels in `Wall.tsx`, `Venture.tsx` and `About.tsx`.
+- **One page.** `src/App.tsx` stacks the sections and turns `#section` links into Lenis scrolls. The site is deliberately low on words: prefer a drawing or a number to a sentence.
+- **Motion.** `src/lib/motion.ts`: GSAP + ScrollTrigger for scrubbed work (`useMotion`, which handles reduced motion and cleanup), Lenis for smooth scroll, and `useInView`, which adds `is-in` so CSS can run entrances. Do not add a second animation library.
+- **Canvases.** `Sphere.tsx`, `Graph.tsx` and `src/lib/numeralField.ts` (closing section) stop when off screen and draw one still frame under reduced motion.
+- **Adding a project.** Extend `Project['id']` in `types.ts`, add artwork in `ProjectArt.tsx`, and a `.plate--<id>` colour in `index.css`. Invented chart data must be labelled "Illustrative".
+- **Ask box.** `Ask.tsx` matches keywords against `ANSWERS`; there is no model behind it.
+- **Styling.** Tokens are at the top of `src/index.css`, followed by one block per section. Dark theme via `data-theme` on `<html>`, set before paint in `index.html`. Breakpoints: 768px and 900px.
 - **Entrance styles** must only hide things inside `prefers-reduced-motion: no-preference`.
-- **UI sound.** `src/utils/sound.ts` is a Web Audio synth, muted by default.
 - **Path alias.** `@/` resolves to the repo root (not `src/`).
 
 `docs/research/` records what was observed on the design reference; `docs/plans/` has the design decisions.

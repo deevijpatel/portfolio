@@ -3,22 +3,24 @@ export interface Stat {
   label: string;
 }
 
+export type Focus = 'Finance' | 'Founder’s Office';
+
 export interface Project {
-  id: 'allyourss' | 'tresvista' | '32bytes' | 'meds2village' | 'research';
+  id: 'allyourss' | 'tresvista' | '32bytes' | 'automation' | 'meds2village' | 'research';
   title: string;
-  /** One short sentence. The artwork and numbers do the rest. */
+  /** Four to eight words. The artwork and numbers do the rest. */
   line: string;
-  /** The first stat is the one shown on the home page. */
+  role: string;
+  year: string;
+  focus: Focus[];
   stats: Stat[];
-  did: string[];
 }
 
-export interface TimelineItem {
-  name: string;
-  note: string;
-  period: string;
-  /** Decimal years. Where the resume gives only years, the bar runs from year to year. */
-  from: number;
-  to: number;
-  highlight?: boolean;
+export interface Chapter {
+  role: string;
+  place: string;
+  city: string;
+  years: string;
 }
+
+export interface Place { name: string; tint: string; logo?: string }

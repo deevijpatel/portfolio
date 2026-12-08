@@ -115,9 +115,9 @@ export class NumeralField {
     this.canvas.width = this.w * this.dpr; this.canvas.height = this.h * this.dpr;
 
     const narrow = this.w < 900;
-    const size = narrow ? Math.min(this.w * 0.82, this.h * 0.28) : Math.min(this.w * 0.42, this.h * 0.54);
-    const left = narrow ? (this.w - size) / 2 : this.w * 0.93 - size;
-    const top = narrow ? this.h * 0.36 : this.h * 0.1;
+    const size = Math.min(this.w * 0.86, this.h * 0.86);
+    const left = (this.w - size) / 2;
+    const top = (this.h - size) / 2;
     this.cellH = Math.max(8, Math.min(13, size / 42));
     this.cellW = this.cellH * 0.72;
 
@@ -226,7 +226,7 @@ export class NumeralField {
     const gw = this.atlas.width / 10, gh = this.atlas.height / 2;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, this.w, this.h);
-    ctx.fillStyle = '#adfa1d';
+    ctx.fillStyle = '#cfe8ff';
     for (const n of this.numerals) {
       if (n.a < 0.02 || n.y < -20 || n.y > this.h + 20) continue;
       const lit = this.pointer !== null && Math.hypot(n.x - this.pointer.x, n.y - this.pointer.y) < REACH * 0.95 && n.a > 0.2;
