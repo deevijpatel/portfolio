@@ -1,395 +1,196 @@
-import { 
-  ProjectCaseStudy, 
-  ProofPoint, 
-  ThoughtPrinciple, 
-  ExperienceItem, 
-  ValueAddArea 
-} from '../types';
+import bytes32 from '../assets/logos/32bytes.jpg';
+import allyourss from '../assets/logos/allyourss.png';
+import christ from '../assets/logos/christ.png';
+import donBosco from '../assets/logos/don-bosco.png';
+import mastersUnion from '../assets/logos/masters-union.png';
+import skipper from '../assets/logos/skipper.png';
+import tresvista from '../assets/logos/tresvista.svg';
+import meds2village from '../assets/logos/meds2village.png';
+import stall from '../assets/allyourss/stall.jpg';
+import team from '../assets/allyourss/team.jpg';
+import sorting from '../assets/meds2village/sorting.jpg';
+import camp from '../assets/meds2village/camp.jpg';
+import certificate from '../assets/research/certificate.jpg';
+import { CaseStudy, Chapter, Detail, Place, Project } from '../types';
 
-export const HERO_DATA = {
-  name: "DEEVIJ PATEL",
-  tagline: "Finance × Strategy × Operations",
-  kineticWords: ["Finance.", "Strategy.", "Operations.", "Execution."],
-  headline: "I work on problems that sit between numbers, people and execution.",
-  supportingCopy: "Finance-trained with experience across financial analysis, CFO Office Services, client management and operations. Currently expanding my business and technology perspective at Masters’ Union.",
-  primaryCTA: "View My Work",
-  secondaryCTA: "Let's Talk",
-  email: "deevij.patel2027@mastersunion.org",
-  linkedin: "https://www.linkedin.com/in/deevij-patel/",
-  currentStatus: "Available for Founder's Office & Strategy/Ops Roles",
-};
+// Facts and figures here follow the resume. Keep it that way: no invented numbers.
 
-export const PROOF_POINTS: ProofPoint[] = [
-  {
-    value: "$20B+",
-    label: "Private Equity AUM Supported",
-    sublabel: "Portfolio context across 6+ funds and 50+ SPVs",
-    verificationSource: "TresVista CFO Office Services"
-  },
-  {
-    value: "6+",
-    label: "Private Equity Funds",
-    sublabel: "Comprehensive financial workbook & budget oversight",
-    verificationSource: "Institutional PE portfolio"
-  },
-  {
-    value: "50+",
-    label: "SPVs & 4 HoldCos",
-    sublabel: "Entity-level financial statement & reporting operations",
-    verificationSource: "Holding company structures"
-  },
-  {
-    value: "63",
-    label: "Firm-Year Observations",
-    sublabel: "Empirical econometric panel regression dataset (2014–2022)",
-    verificationSource: "Scopus-Indexed YMER Journal (2023)"
-  },
-  {
-    value: "7",
-    label: "Indian Oil & Gas Majors",
-    sublabel: "Empirical study on green accounting & enterprise profitability",
-    verificationSource: "Published Academic Research"
-  }
-];
-
-export const SELECTED_PROJECTS: ProjectCaseStudy[] = [
-  {
-    id: "receiptwise",
-    number: "01",
-    title: "ReceiptWise",
-    subtitle: "Expense Management & Receipt Digitization Hub",
-    companyOrProduct: "Independent Build",
-    category: "Product / Builder",
-    positioning: "A personal project exploring a finance-related problem through a digital product.",
-    cardCopy: "Exploring a finance problem through product and technology.",
-    websiteUrl: "https://receiptwise-expense-hub.ai.studio",
-    tags: ["Product Thinking", "Finance Tech", "UX Architecture", "System Design"],
-    stats: [
-      { label: "Core Focus", value: "Workflow Friction", context: "Addressing manual expense tracking bottlenecks" },
-      { label: "Architecture", value: "Full Stack App", context: "Clean ledger reconciliation & expense categorization" },
-      { label: "Status", value: "Live Demo", context: "Interactive prototype accessible online" }
-    ],
-    sections: {
-      overview: "ReceiptWise is a personal software project developed to explore how small businesses and individual operators handle receipt tracking, expense classification, and audit readiness without cumbersome enterprise software.",
-      problem: "Expense management is traditionally fragmented: physical receipts fade, email invoices get lost, manual entry creates human error, and categorization is often delayed until tax filing season, creating major visibility gaps in cash management.",
-      role: "Conceived, designed, and developed the product prototype end-to-end. Made core product architecture decisions, drafted the database structure, designed the user journey, and built the categorization logic.",
-      approach: [
-        "Mapped the end-user workflow from transaction occurrence to accounting reconciliation.",
-        "Engineered an intuitive single-screen interface prioritizing zero-friction capture and automated classification previews.",
-        "Built modular expense tagging allowing dynamic filtering across cost centers and tax deductible categories.",
-        "Implemented instant financial summaries that bridge raw transaction records with actionable monthly burn rates."
-      ],
-      output: [
-        "Functional, web-accessible prototype hosted on Google AI Studio infrastructure.",
-        "Standardized expense schema with category mapping and receipt status tracking.",
-        "Clean, responsive interface allowing rapid entry and high-contrast analytical summaries."
-      ],
-      learned: [
-        "Product design requires ruthless prioritization: feature simplicity wins over bloated secondary functionality.",
-        "Handling edge cases in categorization requires clear rule hierarchies and fallback mechanisms.",
-        "Small friction points in intake drastically reduce compliance in tracking financial records."
-      ],
-      evidence: {
-        verifiedMetrics: [
-          { label: "Deployment", value: "Google Cloud Platform", note: "Hosted and accessible online" },
-          { label: "Interface", value: "Responsive Web SPA", note: "Optimized for mobile and desktop input" }
-        ],
-        documentsOrLinks: [
-          { title: "Live Product Application", url: "https://receiptwise-expense-hub.ai.studio", note: "Explore the live working interface" }
-        ]
-      }
-    },
-    interactiveType: "receiptwise"
-  },
-  {
-    id: "tresvista",
-    number: "02",
-    title: "TresVista — CFO Office Services",
-    subtitle: "Private Equity Portfolio Financial Operations",
-    companyOrProduct: "TresVista",
-    category: "Finance / Analytics",
-    positioning: "Supporting complex financial operations across a $20B+ AUM private equity portfolio.",
-    cardCopy: "Complex financial operations across $20B+ AUM, 6+ funds, 4 HoldCos, and 50+ SPVs.",
-    tags: ["Financial Modeling", "CFO Office", "PE Operations", "Workbook Analysis"],
-    stats: [
-      { label: "Portfolio AUM Supported", value: "$20B+", context: "Supported complex financial operations across institutional funds" },
-      { label: "Fund Structures", value: "6+ Funds", context: "Multi-entity fund hierarchy" },
-      { label: "Entities Managed", value: "50+ SPVs", context: "Special Purpose Vehicles & 4 Holding Companies" }
-    ],
-    sections: {
-      overview: "Served as Financial Analyst II within the CFO Office Services team at TresVista, supporting complex financial operations for institutional private equity clients managing multi-billion dollar portfolios.",
-      problem: "Multi-tiered private equity fund structures (spanning holding companies, dozens of SPVs, and multiple capital calls) generate enormous operational complexity. Timely executive decisions depend on error-free financial reconciliations, strict accounting cadence, and institutional-grade analytical discipline.",
-      role: "Financial Analyst II responsible for ongoing financial workbook analysis, budgeting schedules, financial statement evaluations, and core CFO Office operational workflows.",
-      approach: [
-        "Conducted detailed workbook and financial statement analyses across funds, holding companies, and individual SPV levels.",
-        "Formulated and reconciled periodic operational budgets, tracking variances against actual capital expenditures.",
-        "Executed systematic review processes to verify intercompany balances, fee allocations, and cash positioning.",
-        "Partnered with senior management to streamline reporting templates, reducing reconciliation cycle times."
-      ],
-      output: [
-        "Standardized financial analysis workbooks deployed across 6+ active PE funds.",
-        "Budget-vs-actual variance schedules facilitating executive decision-making.",
-        "Documented process improvements for entity-level statement consolidations."
-      ],
-      learned: [
-        "Extreme analytical discipline: in institutional finance, a single formula inconsistency can cascade through multi-tier consolidations.",
-        "Process ownership is critical when coordinating data dependencies across 50+ legal entities.",
-        "Financial data is only valuable when transformed into structured, transparent insights for executive decision-makers."
-      ],
-      evidence: {
-        verifiedMetrics: [
-          { label: "Portfolio Scale", value: "$20B+ AUM", note: "Institutional private equity mandate" },
-          { label: "HoldCos", value: "4 Holding Entities", note: "Intermediate corporate holding structures" },
-          { label: "SPVs", value: "50+ Entities", note: "Special Purpose Vehicles reconciled" }
-        ],
-        documentsOrLinks: [
-          { title: "Role Verification", note: "Financial Analyst II — CFO Office Services (2023–2025)" }
-        ]
-      }
-    },
-    interactiveType: "tresvista"
-  },
-  {
-    id: "32bytes",
-    number: "03",
-    title: "32bytes — Operations & Execution",
-    subtitle: "Client Servicing, Project Delivery & Process Systems",
-    companyOrProduct: "32bytes",
-    category: "Operations / Client Management",
-    positioning: "Turning client requirements into coordinated execution.",
-    cardCopy: "Turning client requirements into coordinated execution across diverse stakeholder groups.",
-    tags: ["Client Servicing", "Project Execution", "Process Improvement", "Stakeholder Alignment"],
-    stats: [
-      { label: "Framework", value: "Challenge → Execution", context: "Standardized delivery consistency" },
-      { label: "Discipline", value: "Operations & Servicing", context: "Cross-functional stakeholder coordination" },
-      { label: "Focus", value: "Process Ownership", context: "Data-driven delivery optimization" }
-    ],
-    sections: {
-      overview: "Operated as Executive — Operations & Client Servicing at 32bytes, bridging external client demands with internal operational delivery teams to drive reliable project execution.",
-      problem: "Client engagements frequently suffer from scope drift, misaligned expectations between technical teams and commercial stakeholders, and ad-hoc communication channels that jeopardize turnaround timelines.",
-      role: "Executive managing end-to-end client communications, project milestone tracking, operational coordination, and process standardizations.",
-      approach: [
-        "Challenge: Rapidly translate high-level client briefs into granular work breakdowns while managing concurrent project timelines.",
-        "Approach: Established standardized scoping templates, clear milestone checkpoints, and transparent status dashboards.",
-        "Execution: Coordinated daily delivery cycles, eliminated inter-departmental handoff delays, and instituted proactive client check-ins.",
-        "Learning: Systematic communication cadences prevent 90% of operational friction before it impacts timelines."
-      ],
-      output: [
-        "Repeatable client onboarding and milestone tracking system.",
-        "Structured communication protocols ensuring accountability across client and delivery teams.",
-        "Operational retrospective logs that systematically eliminated recurring delivery bottlenecks."
-      ],
-      learned: [
-        "Execution speed depends fundamentally on clarity of communication and unambiguous accountability.",
-        "Clients value predictable, transparent progress updates just as much as final deliverable quality.",
-        "Operational improvements stick when they reduce friction for the team doing the daily work."
-      ],
-      evidence: {
-        verifiedMetrics: [
-          { label: "Timeline", value: "2025–2026", note: "Executive — Operations & Client Servicing" },
-          { label: "Domain", value: "Operations & Delivery", note: "Cross-functional team coordination" }
-        ],
-        documentsOrLinks: [
-          { title: "Role Verification", note: "Executive — Operations & Client Servicing (32bytes)" }
-        ]
-      }
-    },
-    interactiveType: "32bytes"
-  },
-  {
-    id: "research",
-    number: "04",
-    title: "Empirical Research: Environmental Accounting",
-    subtitle: "The Impact of Environmental Accounting on Profitability: Indian Crude Oil Industry",
-    companyOrProduct: "YMER Scopus Journals (May 2023)",
-    category: "Research / Finance",
-    positioning: "Published empirical research studying green accounting and financial performance across Indian oil & gas majors.",
-    cardCopy: "Published empirical study on green accounting & enterprise profitability across 63 firm-year observations.",
-    tags: ["Empirical Finance", "Panel Regression", "Scopus Published", "EViews 9.0"],
-    stats: [
-      { label: "Observations", value: "63 Firm-Years", context: "Panel data spanning 2014 to 2022" },
-      { label: "Companies Studied", value: "7 Oil & Gas Majors", context: "Comprehensive Indian crude oil sector analysis" },
-      { label: "Journal Index", value: "Scopus YMER", context: "Published peer-reviewed journal — May 2023" }
-    ],
-    sections: {
-      overview: "Authored and published empirical research titled 'The Impact of Environmental Accounting on the Profitability of Indian Crude Oil Industry: An Empirical Study' in YMER (Scopus-indexed journal) in May 2023, co-authored with Dr. Anubha Srivastava.",
-      problem: "Does corporate investment into environmental/green accounting practices generate tangible returns in bottom-line financial profitability, or is it primarily a regulatory compliance cost?",
-      role: "Co-author responsible for data extraction from annual corporate filings, econometric modeling, statistical tests (normality, Hausman, panel regression in EViews 9.0), and interpretation of analytical findings.",
-      approach: [
-        "Question: Investigate whether environmental disclosure scores systematically correlate with or drive Return on Assets (ROA) and Return on Capital Employed (ROCE).",
-        "Data: Assembled 63 firm-year observations across 7 major Indian crude oil and natural gas corporations covering the 2014–2022 fiscal periods.",
-        "Method: Conducted diagnostic tests (Jarque-Bera normality tests, Hausman specification test) to select between Fixed Effects and Random Effects models.",
-        "Analysis: Executed Ordinary Least Squares (OLS) and panel regression models utilizing EViews 9.0 software.",
-        "Finding: Observed positive raw correlation coefficients between environmental accounting disclosures and both ROA and ROCE; however, rigorous panel regression revealed no statistically significant causal impact on either profitability metric.",
-        "Takeaway: Environmental accounting currently operates as a vital compliance/reputational asset rather than an immediate driver of short-term enterprise profitability."
-      ],
-      output: [
-        "Peer-reviewed academic paper published in YMER Scopus-indexed journal (May 2023).",
-        "Empirical econometric panel regression dataset and model specification files.",
-        "Rigorous quantitative evidence separating correlation assumptions from statistical reality."
-      ],
-      learned: [
-        "Data discipline: Positive correlations frequently dissolve under rigorous econometric control variables.",
-        "Independent inquiry: Academic research requires formulating clear hypotheses and letting the empirical data speak without bias.",
-        "Connecting macro principles (ESG/Green Accounting) to concrete corporate balance sheets."
-      ],
-      evidence: {
-        verifiedMetrics: [
-          { label: "Publication", value: "YMER Journal (May 2023)", note: "Scopus-indexed publication" },
-          { label: "Data Span", value: "2014–2022 (9 Years)", note: "7 major Indian oil & gas enterprises" },
-          { label: "Sample Size", value: "63 Firm-Year Records", note: "Empirical panel data" }
-        ],
-        documentsOrLinks: [
-          { 
-            title: "Published Academic Paper", 
-            note: "Co-authors: Dr. Anubha Srivastava & Deevij Patel (YMER Scopus Journals, May 2023)" 
-          }
-        ]
-      }
-    },
-    interactiveType: "research"
-  }
-];
-
-export const HOW_I_THINK: ThoughtPrinciple[] = [
-  {
-    number: "01",
-    title: "Understand the Problem",
-    statement: "Before solving something, understand what actually needs to be solved.",
-    elaboration: "Most organizational waste comes from solving the wrong problem with high efficiency. I start by asking: What is the underlying constraint? Who is impacted? What does success look like in concrete terms?"
-  },
-  {
-    number: "02",
-    title: "Follow the Data",
-    statement: "Use evidence to separate assumptions from reality.",
-    elaboration: "Narratives and intuitions are hypotheses, not conclusions. Whether analyzing $20B+ portfolio structures or econometric regressions, I look for verifiable numbers to pressure-test beliefs."
-  },
-  {
-    number: "03",
-    title: "Structure the Ambiguous",
-    statement: "Break large, unclear problems into smaller, actionable questions.",
-    elaboration: "In Founder’s Office or early-stage environments, mandates rarely come neatly packaged. My instinct is to decompose nebulous objectives into mutually exclusive, actionable workstreams."
-  },
-  {
-    number: "04",
-    title: "Move to Execution",
-    statement: "A good analysis matters only when it helps someone make a better decision or take action.",
-    elaboration: "Insight without delivery is vanity. The objective is always pragmatic momentum: clear communications, structured processes, and measurable business outcomes."
-  }
-];
-
-export const EXPERIENCE_TIMELINE: ExperienceItem[] = [
-  {
-    id: "masters-union",
-    organization: "Masters’ Union",
-    role: "Postgraduate Programme — Technology & Business Management",
-    period: "2026 – 2027",
-    type: "education",
-    summary: "Currently pursuing Technology & Business Management at Masters’ Union, expanding my perspective across business, technology and problem-solving.",
-    bulletPoints: [
-      "Expanding perspectives across modern technology, strategic management, and venture building.",
-      "Bridging financial rigor with contemporary digital product development.",
-      "Engaged in hands-on industry challenges and cross-functional business execution."
-    ],
-    badge: "Current Chapter"
-  },
-  {
-    id: "32bytes",
-    organization: "32bytes",
-    role: "Executive — Operations & Client Servicing",
-    period: "2025 – 2026",
-    type: "experience",
-    summary: "Client management, project execution, stakeholder coordination and process improvement.",
-    bulletPoints: [
-      "Managed client communications and coordinated multi-stakeholder project milestones.",
-      "Standardized operational workflows to improve delivery consistency and turnaround speed.",
-      "Identified and resolved delivery bottlenecks through structured operational retrospectives."
-    ]
-  },
-  {
-    id: "tresvista",
-    organization: "TresVista",
-    role: "Financial Analyst II — CFO Office Services",
-    period: "2023 – 2025",
-    type: "experience",
-    summary: "Financial analysis and CFO Office Services supporting a $20B+ AUM private equity portfolio.",
-    bulletPoints: [
-      "Supported financial analysis, budgeting, and workbook reconciliation across 6+ funds and 50+ SPVs.",
-      "Analyzed financial statements and intercompany structures for institutional private equity clients.",
-      "Implemented process improvements that enhanced reporting accuracy and operational turnaround."
-    ]
-  }
-];
-
-export const FOUNDERS_OFFICE_FIT: ValueAddArea[] = [
-  {
-    id: "strategy",
-    title: "Strategy",
-    shortDesc: "Research, problem structuring and decision support.",
-    points: [
-      "Translating ambiguous founder visions into structured, research-backed hypotheses.",
-      "Competitive landscaping, strategic analysis, and clear executive memos.",
-      "Synthesizing qualitative customer signals and market dynamics into decision-ready frameworks."
-    ],
-    icon: "Compass"
-  },
-  {
-    id: "finance",
-    title: "Finance",
-    shortDesc: "Financial analysis, business performance and quantitative thinking.",
-    points: [
-      "Institutional-grade financial workbook analysis, budgeting, and variance tracking.",
-      "Unit economics modeling, burn rate forecasting, and working capital analysis.",
-      "Separating vanity metrics from cash reality to protect runway and margins."
-    ],
-    icon: "BarChart3"
-  },
-  {
-    id: "operations",
-    title: "Operations",
-    shortDesc: "Project execution, coordination and process improvement.",
-    points: [
-      "Aligning cross-functional stakeholders across engineering, product, and business lines.",
-      "Building repeatable operational SOPs, delivery cadences, and review mechanisms.",
-      "Diagnosing execution bottlenecks and turning fire-fighting into reliable systems."
-    ],
-    icon: "Cpu"
-  },
-  {
-    id: "business-expansion",
-    title: "Business Expansion",
-    shortDesc: "Market research, opportunity analysis and execution support.",
-    points: [
-      "Sizing emerging addressable markets and evaluating go-to-market channels.",
-      "Supporting new geography or product launch logistics and partner negotiations.",
-      "Preparing comprehensive business cases and operational readiness checklists."
-    ],
-    icon: "TrendingUp"
-  },
-  {
-    id: "building",
-    title: "Building",
-    shortDesc: "Turning ideas into tangible digital experiments and products.",
-    points: [
-      "Rapidly prototyping digital ideas (e.g., ReceiptWise) to validate user workflows.",
-      "Fluent working with modern technology tools, APIs, and product management concepts.",
-      "High agency bias for action: testing concepts with real code and functional MVPs."
-    ],
-    icon: "Layers"
-  }
-];
-
-export const ABOUT_NARRATIVE = {
-  quote: "I like solving business problems where finance, strategy and execution meet.",
-  paragraphs: [
-    "I started with finance, but my interests have always extended beyond spreadsheets.",
-    "My professional experience has taken me through financial analysis and CFO Office Services supporting institutional private equity portfolios, followed by client-facing operations and project execution.",
-    "Alongside work, I have explored research and product building — from publishing peer-reviewed empirical research on environmental accounting to building digital tools like ReceiptWise.",
-    "Today, I’m interested in roles where the problem isn't neatly defined and where I can move between analysis, strategy and execution."
+export const PROFILE = {
+  email: 'deevij.patel2027@mastersunion.org',
+  linkedin: 'https://www.linkedin.com/in/deevijpatel',
+  roles: ['Dropshipping Co-Founder', 'Fund Finance Analyst', 'Strategy and Operations', 'Automation Lead'],
+  intro: [
+    { title: 'Hi, I’m Deevij Patel', text: 'I work between numbers, people and execution.' },
+    { title: 'For finance teams', text: 'Reporting on a $20B+ portfolio. Rated in the top 1%.' },
+    { title: 'For founders', text: 'I built a brand to ₹2L+ in two months.' },
   ],
-  traits: [
-    { title: "Analytical Discipline", desc: "Trained on institutional private equity standards where accuracy is non-negotiable." },
-    { title: "Operator Mentality", desc: "Comfortable rolling up sleeves to coordinate cross-functional delivery." },
-    { title: "Builder Initiative", desc: "Proactively turns ideas into working prototypes and published insights." }
-  ]
 };
+
+/** Logos are each organisation's own, on a tint of its colour. */
+export const PLACES: Place[] = [
+  { name: 'Allyourss', logo: allyourss, tint: '#e3eddc' },
+  { name: 'TresVista', logo: tresvista, tint: '#dbe9ff' },
+  { name: '32bytes', logo: bytes32, tint: '#fff3b8' },
+  { name: 'Masters’ Union', logo: mastersUnion, tint: '#000000' },
+  { name: 'Skipper Limited', logo: skipper, tint: '#cdeaf7' },
+  { name: 'Christ University', logo: christ, tint: '#fff1d6' },
+  { name: 'Don Bosco School, Park Circus', logo: donBosco, tint: '#ffdfe0' },
+  { name: 'Meds2Village', tint: '#f4fbef', logo: meds2village },
+];
+
+export const PROJECTS: Project[] = [
+  {
+    id: 'allyourss', title: 'Allyourss', line: 'A dropshipping brand, built from zero.', role: 'Co-founder', year: '2026', focus: ['Founder’s Office'],
+    stats: [{ value: '₹2L+', label: 'revenue' }, { value: '2', label: 'months' }, { value: '46%', label: 'gross margin' }, { value: '10+', label: 'products' }],
+  },
+  {
+    id: '32bytes', title: '32bytes', line: 'Untangling delivery at an agency.', role: 'Client servicing and operations', year: '2025–26', focus: ['Founder’s Office'],
+    stats: [{ value: '25%', label: 'faster turnaround' }, { value: '30%', label: 'fewer escalations' }, { value: '10%', label: 'better retention' }, { value: '15%', label: 'growth, Loudon Star Realty' }],
+  },
+  {
+    id: 'tresvista', title: 'TresVista', line: 'Keeping a $20B+ portfolio in order.', role: 'Analyst II, CFO office', year: '2023–25', focus: ['Finance'],
+    stats: [{ value: 'Top 1%', label: 'of the department' }, { value: '6+', label: 'funds' }, { value: '50+', label: 'SPVs' }, { value: '100%', label: 'reporting compliance' }],
+  },
+  {
+    id: 'automation', title: 'Fund automation', line: 'Letting the spreadsheets run themselves.', role: 'Automation lead and analyst', year: '2024–25', focus: ['Finance', 'Founder’s Office'],
+    stats: [{ value: '20%', label: 'faster turnaround' }, { value: '$10B+', label: 'fund, expenses' }, { value: '$4B+', label: 'fund, look-through tests' }],
+  },
+  {
+    id: 'research', title: 'Research paper', line: 'Does green accounting pay? I published the answer.', role: 'Co-author, YMER', year: '2023', focus: ['Finance'],
+    stats: [{ value: '63', label: 'observations' }, { value: '7', label: 'oil companies' }, { value: '9', label: 'years' }],
+  },
+  {
+    id: 'meds2village', title: 'Meds2Village', line: 'Spare medicine, sent where it’s needed.', role: 'Founder', year: '2018–20', focus: ['Founder’s Office'],
+    stats: [{ value: '1000+', label: 'patients' }, { value: '20+', label: 'medical camps' }, { value: '60%', label: 'less medicine wasted' }],
+  },
+];
+
+export const JOURNEY: Chapter[] = [
+  { role: 'Co-founder', place: 'Allyourss', city: 'Gurugram', years: '2026' },
+  { role: 'Technology and Business Management', place: 'Masters’ Union', city: 'Gurugram', years: '2026–27' },
+  { role: 'Client Servicing and Operations', place: '32bytes', city: 'Kolkata', years: '2025–26' },
+  { role: 'Analyst II, CFO Office', place: 'TresVista', city: 'Bengaluru', years: '2023–25' },
+  { role: 'Finance and Banking Intern', place: 'Skipper', city: 'Kolkata', years: '2022' },
+  { role: 'BBA Finance, 9.01 CGPA', place: 'Christ University', city: 'Bengaluru', years: '2020–23' },
+  { role: 'Founder', place: 'Meds2Village', city: 'Kolkata', years: '2018–20' },
+];
+
+export const TOOLS = ['Excel', 'PitchBook', 'FactSet', 'Bloomberg', 'Tracxn', 'Source Scrub', 'Concur', 'Canoe', 'QuickBooks', 'Bill.com'];
+
+/** Hubs and what hangs off them in the skill graph. */
+export const SKILLS: Record<string, string[]> = {
+  Finance: ['Fund accounting', 'NAV packages', 'Budgets', 'Bloomberg', 'FactSet', 'Excel'],
+  Strategy: ['Growth strategy', 'Expansion', 'Investment analysis', 'PitchBook', 'Tracxn'],
+  Operations: ['Automation', 'KPI dashboards', 'SAP', 'Concur', 'Canoe'],
+  Founding: ['Meta ads', 'Pop-up stalls', 'Website', 'Decisions'],
+};
+
+export const ANSWERS = [
+  { ask: 'Why hire you for finance?', words: ['finance', 'fund', 'analyst', 'tresvista', 'money'], reply: 'I reported on a $20B+ portfolio and was rated in the top 1%.' },
+  { ask: 'Why hire you for a Founder’s Office?', words: ['founder', 'chief', 'staff', 'office', 'strategy', 'operations', '32bytes'], reply: 'I’ve founded, sold and run delivery: ₹2L+ in two months, 25% faster turnaround.' },
+  { ask: 'What is Allyourss?', words: ['allyourss', 'dropship', 'brand', 'business', 'startup'], reply: 'My dropshipping brand for organic wellness and bath care. 46% gross margin.' },
+  { ask: 'What do you do for fun?', words: ['fun', 'hobby', 'sport', 'tennis', 'free'], reply: 'Table tennis. I won the Masters’ Union tournament in 2026.' },
+];
+
+export const DETAILS: Record<Project['id'], Detail> = {
+  allyourss: {
+    place: 'Masters’ Union, Gurugram', period: 'Jun – Oct 2026',
+    context: 'A D2C and B2B brand for organic wellness and bath care: candles, fragrance bars, bath salts and more.',
+    did: [
+      'Built and scaled the brand across 10+ organic wellness products.',
+      'Generated ₹2L+ in revenue within two months, at a 46% gross margin.',
+      'Sold across channels: built the website, ran Meta ads and launched pop-up stalls.',
+    ],
+    tools: ['Meta Ads', 'Website', 'Pop-up retail'],
+    link: { href: 'https://allyourss.com', label: 'allyourss.com' },
+    media: [
+      { src: stall, alt: 'The Allyourss pop-up stall at Masters’ Union: candles, bath salts and fragrance bottles on the counter.', caption: 'our pop-up stall', width: 495, height: 880 },
+      { src: team, alt: 'The team at the Allyourss stall on the night of the sale.', caption: 'the team, sale night', width: 660, height: 880 },
+    ],
+  },
+  tresvista: {
+    place: 'TresVista Analytics, Bengaluru', period: 'Sep 2023 – Apr 2025',
+    context: 'Analyst II in CFO Office Services, a global financial services team for private equity funds and investment banks.',
+    did: [
+      'Owned financial reporting for a $20B+ AUM portfolio, supporting investment decisions.',
+      'Prepared budgets, capital call and distribution notices and NAV packages across 6+ funds and 50+ SPVs.',
+      'Reached 100% reporting compliance through variance analysis of 5% look-through tests and ILPA standards.',
+      'Improved operational efficiency by 30% by driving the Canoe integration for investor communication.',
+      'Kept 100% billable utilization across 4+ global PE clients.',
+      'Extended a client engagement by 1.5 years through proactive communication with senior client leadership.',
+      'Rated a Top 1% performer in the department: 4.6/5 rating and 97% utilization.',
+    ],
+    tools: ['Canoe', 'Excel', 'ILPA reporting'],
+  },
+  '32bytes': {
+    place: '32bytes, Kolkata', period: 'Aug 2025 – Mar 2026',
+    context: 'Executive, Client Servicing and Operations, at a creative and digital marketing agency serving 20+ brands.',
+    did: [
+      'Reached 80% timeline adherence by leading stakeholders across 4+ key clients with milestone tracking.',
+      'Tracked 10+ digital and print projects, working with the creative and design teams.',
+      'Cut turnaround time by 25% by centralising tasks and clearing delivery delays.',
+      'Generated ₹2L+ incremental revenue and lifted client retention by 10% through upsell and cross-sell.',
+      'Reduced client escalations by 30% with KPI-driven project dashboards.',
+      'Led a business expansion project for Loudon Star Realty: 15% revenue growth from untapped client segments.',
+    ],
+    tools: ['KPI dashboards', 'Milestone tracking'],
+  },
+  automation: {
+    place: 'TresVista Analytics', period: '2024 – 2025',
+    context: 'Automation work for US funds, run alongside client reporting.',
+    did: [
+      'Expense management, for a California-based fund with $10B+ AUM: cut turnaround by 20% by digitising expenses and invoices in Concur.',
+      '5% look-through test, for a Maryland-based fund with $4B+ AUM: as automation lead, automated the test and freed the team for more client projects.',
+      'Automated the accounting files: 20% faster turnaround and a faster handover to offshore teams.',
+    ],
+    tools: ['Concur', 'Excel'],
+  },
+  meds2village: {
+    place: 'Kolkata, West Bengal', period: '2018 – 2020',
+    context: 'An initiative I founded in school that sends surplus medicine to people in the slums of West Bengal.',
+    did: [
+      'Cut pharmaceutical waste by 60% by channelling surplus medicine into a sustainable distribution model.',
+      'Improved healthcare access for 1000+ patients and helped identify root causes of early deaths.',
+      'Planned and ran 20+ medical camps, coordinating with doctors across Kolkata.',
+    ],
+    media: [
+      { src: sorting, alt: 'Deevij sorting donated medicine boxes on a table at a Meds2Village camp.', caption: 'sorting donated medicine', width: 660, height: 880 },
+      { src: camp, alt: 'Deevij handing out medicine beside a doctor writing prescriptions at a Meds2Village medical camp.', caption: 'a medical camp in Kolkata', width: 660, height: 880 },
+    ],
+  },
+  research: {
+    place: 'Christ University, Bengaluru', period: 'May 2023',
+    context: 'Co-authored with Dr. Anubha Srivastava and published in YMER (Vol. 22, Issue 5), a peer-reviewed, Scopus-indexed journal: “The Impact of Environmental Accounting on the Profitability of the Indian Crude Oil Industry”.',
+    did: [
+      'Topic: whether green accounting changes the profitability of Indian oil and gas companies, measured by return on assets (ROA) and return on capital employed (ROCE).',
+      'Method: 63 firm-year observations from 7 NSE-listed firms (BPCL, HPCL, ONGC, GAIL, IOCL, Oil India, MRPL), 2014–2022, from annual and sustainability reports. Normality and Hausman tests, then random-effects and pooled OLS panel regressions in EViews.',
+      'Conclusion: green accounting moves with ROA and ROCE, but its effect on profitability is not statistically significant. Better environmental practice could still improve the sector’s working conditions and long-run performance.',
+    ],
+    tools: ['EViews', 'Panel regression'],
+    link: { href: 'https://ymerdigital.eu/uploads/YMER2205J3.pdf', label: 'Read the paper' },
+    media: [{ src: certificate, alt: 'YMER certificate of publication for the paper, naming Deevij Patel, Christ University, Volume 22, Issue 5, May 2023.', caption: 'certificate of publication', width: 1000, height: 677 }],
+  },
+};
+
+const deck = (n: number) => Array.from({ length: n }, (_, i) => `/case-studies/gostops/${i + 1}.webp`);
+
+export const CASE_STUDIES: CaseStudy[] = [
+  {
+    id: 'gostops', title: 'Project Counterseason', org: 'goSTOPS One Day Challenge', role: 'Team of five', year: '2026',
+    line: 'Filling a hostel chain’s beds in the monsoon months.', badge: 'Top 10 of 94 teams',
+    cover: deck(1)[0], focus: ['Founder’s Office', 'Finance'],
+    stats: [{ value: '51.4%', label: 'Jul–Sep occupancy, up from 27.5% (modelled)' }, { value: '₹8.79 Cr', label: 'extra bed revenue, illustrative' }, { value: '10/94', label: 'teams, finalist' }],
+    detail: {
+      place: 'Masters’ Union live project with goSTOPS', period: '2026',
+      context: 'goSTOPS runs about 30 hostels. Its beds sit emptiest from July to September, so the brief was to close that monsoon revenue gap. Our team of five reached the top 10 of 94 teams.',
+      did: [
+        'Problem: July–September occupancy sits at about 27.5%, so revenue per available bed falls to roughly ₹300, against ₹775 at peak.',
+        'Strategy: three new reasons to stay, sold by date rather than destination. Blocks sells weekday cohort stays to colleges and employers, Landing Pad offers 21/30/45-night stays to people relocating, and Drylands moves up to 15% of beds to drier seasonal markets.',
+        'Numbers: an illustrative 5,000-bed case lifts occupancy to 51.4% and adds ₹8.79 Cr of bed revenue, or ₹3.74 Cr after costs, gated by a five-property pilot before any scale-up.',
+      ],
+      tools: ['Market sizing', 'Unit economics', 'Go-to-market'],
+      link: { href: '/case-studies/gostops-counterseason.pdf', label: 'Open the deck (PDF)' },
+      slides: deck(17),
+    },
+  },
+];

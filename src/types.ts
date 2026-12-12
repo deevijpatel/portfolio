@@ -1,73 +1,57 @@
-export type ProjectCategory = 
-  | 'Product / Builder'
-  | 'Finance / Analytics'
-  | 'Operations / Client Management'
-  | 'Research / Finance';
-
-export interface StatItem {
-  label: string;
-  value: string;
-  context: string;
-}
-
-export interface CaseStudySections {
-  overview: string;
-  problem: string;
-  role: string;
-  approach: string[];
-  output: string[];
-  learned: string[];
-  evidence: {
-    verifiedMetrics?: Array<{ label: string; value: string; note: string }>;
-    documentsOrLinks?: Array<{ title: string; url?: string; note: string }>;
-  };
-}
-
-export interface ProjectCaseStudy {
-  id: string;
-  number: string;
-  title: string;
-  subtitle: string;
-  companyOrProduct: string;
-  category: ProjectCategory;
-  positioning: string;
-  cardCopy: string;
-  websiteUrl?: string;
-  stats?: StatItem[];
-  sections: CaseStudySections;
-  interactiveType: 'receiptwise' | 'tresvista' | '32bytes' | 'research';
-  tags: string[];
-}
-
-export interface ProofPoint {
+export interface Stat {
   value: string;
   label: string;
-  sublabel: string;
-  verificationSource: string;
 }
 
-export interface ThoughtPrinciple {
-  number: string;
+export type Focus = 'Finance' | 'Founder’s Office';
+
+export interface Project {
+  id: 'allyourss' | 'tresvista' | '32bytes' | 'automation' | 'meds2village' | 'research';
   title: string;
-  statement: string;
-  elaboration: string;
+  /** Four to eight words. The artwork and numbers do the rest. */
+  line: string;
+  role: string;
+  year: string;
+  focus: Focus[];
+  stats: Stat[];
 }
 
-export interface ExperienceItem {
-  id: string;
-  organization: string;
+export interface Chapter {
   role: string;
+  place: string;
+  city: string;
+  years: string;
+}
+
+export interface Place { name: string; tint: string; logo?: string }
+
+/** The longer story behind a project, shown in its pop-up. Every line follows the resume. */
+export interface Detail {
+  place: string;
   period: string;
-  type: 'experience' | 'education';
-  summary: string;
-  bulletPoints: string[];
-  badge?: string;
+  context: string;
+  did: string[];
+  tools?: string[];
+  link?: { href: string; label: string };
+  /** Photographs or documents shown as prints, in place of the drawing. */
+  media?: Media[];
+  /** A slide deck, shown as a swipeable strip of images. */
+  slides?: string[];
 }
 
-export interface ValueAddArea {
+/** A longer piece of work with its own deck, shown in the Case studies section. */
+export interface CaseStudy {
   id: string;
   title: string;
-  shortDesc: string;
-  points: string[];
-  icon: string;
+  line: string;
+  org: string;
+  role: string;
+  year: string;
+  badge: string;
+  cover: string;
+  focus: Focus[];
+  stats: Stat[];
+  detail: Detail;
 }
+
+export interface Media { src: string; alt: string; caption: string; width: number; height: number }

@@ -1,56 +1,53 @@
-import React from 'react';
-import { Navbar } from './components/Navbar';
+import React, { useEffect } from 'react';
+import { About } from './components/About';
+import { Ask } from './components/Ask';
+import { Footer } from './components/Close';
+import { Dock } from './components/Dock';
 import { Hero } from './components/Hero';
-import { ProofPoints } from './components/ProofPoints';
-import { SelectedWork } from './components/SelectedWork';
-import { HowIThink } from './components/HowIThink';
-import { FoundersOfficeFit } from './components/FoundersOfficeFit';
-import { AboutSection } from './components/AboutSection';
-import { ContactSection } from './components/ContactSection';
-import { Footer } from './components/Footer';
+import { Loader } from './components/Loader';
+import { Places } from './components/Places';
+import { Cases } from './components/Cases';
+import { Work } from './components/Work';
+import { scrollToTarget, useSmoothScroll } from './lib/motion';
 
 export default function App() {
-  const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+  useSmoothScroll();
+
+  useEffect(() => {
+    /** In-page links glide, and a repeat click still scrolls. */
+    const onClick = (e: MouseEvent) => {
+      const link = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+      if (!link || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      const section = document.getElementById(link.hash.slice(1));
+      if (!section) return;
+      e.preventDefault();
+      if (link.hash !== location.hash) history.pushState(null, '', link.hash);
+      scrollToTarget(section);
+      section.focus({ preventScroll: true });
+    };
+    const onPop = () => { const el = document.getElementById(location.hash.slice(1) || 'home'); if (el) scrollToTarget(el, true); };
+    document.addEventListener('click', onClick);
+    window.addEventListener('popstate', onPop);
+    const initial = requestAnimationFrame(() => { if (location.hash) onPop(); });
+    return () => { cancelAnimationFrame(initial); document.removeEventListener('click', onClick); window.removeEventListener('popstate', onPop); };
+  }, []);
 
   return (
-    <div className="min-h-screen bg-[#080808] text-[#f4f4f1] font-sans selection:bg-[#ff4b3e] selection:text-white">
-      {/* Sticky Navigation Header */}
-      <Navbar onContactClick={() => scrollToSection('contact')} />
-
-      {/* Main Content Sections */}
+    <>
+      <a className="skip" href="#work">Skip to content</a>
+      <Dock />
       <main>
-        {/* Hero Section with Christoph Nagel-inspired kinetic word window and rapid 30s proof bar */}
-        <Hero
-          onExploreWork={() => scrollToSection('work')}
-          onConnect={() => scrollToSection('contact')}
-        />
-
-        {/* Selected Work — 4 Core Evidence Projects (ReceiptWise, TresVista, 32bytes, Research) */}
-        <SelectedWork />
-
-        {/* Verified Proof Points Strip ($20B+ AUM, 6+ Funds, 50+ SPVs, 63 Obs, 7 Companies) */}
-        <ProofPoints />
-
-        {/* How I Think — 4 Core Mental Models */}
-        <HowIThink />
-
-        {/* Where I Can Add Value — Founder's Office & Operator Fit */}
-        <FoundersOfficeFit />
-
-        {/* About Deevij — Personal Context & Narrative */}
-        <AboutSection />
-
-        {/* Contact Section — Direct CTA, Email, LinkedIn & Note Composer */}
-        <ContactSection />
+        <Hero />
+        <Places />
+        <Work />
+        <Cases />
+        <Ask />
+        <About />
       </main>
-
-      {/* Minimal Footer with IST Time and Quick Navigation */}
       <Footer />
-    </div>
+      <div className="haze haze--top" aria-hidden="true" />
+      <div className="haze haze--bottom" aria-hidden="true" />
+      <Loader />
+    </>
   );
 }
