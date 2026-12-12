@@ -15,9 +15,9 @@ export function Places() {
     const measure = () => { width = el.clientWidth; size = coins[0].offsetWidth; gap = Math.max(size * 1.05, width / (coins.length - 1.5)); };
     const tick = (_t: number, dt: number) => {
       if (!seen) return;
-      speed += ((el.matches(':hover') ? 0.15 : 1) - speed) * 0.06;
+      speed += ((el.matches(':hover') ? 0.25 : 1) - speed) * 0.06;
       const total = gap * coins.length;
-      shift = (shift + dt * 0.045 * speed) % total;
+      shift = (shift + dt * 0.13 * speed) % total;
       coins.forEach((coin, i) => {
         const x = ((((i * gap - shift) % total) + total) % total) - gap;
         const bend = (x + size / 2 - width / 2) / (width / 2);

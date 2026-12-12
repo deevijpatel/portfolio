@@ -5,14 +5,14 @@ import { FORMS, Form, NumeralField } from '../lib/numeralField';
 import { THEME_EVENT } from '../lib/theme';
 
 /** The handwritten line, with a field of numerals that draws whichever word is chosen. */
-export function Quote() {
-  const root = useRef<HTMLElement>(null);
+export function HeroQuote() {
+  const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const field = useRef<NumeralField | null>(null);
   const [form, setForm] = useState<Form>('numbers');
   const [touched, setTouched] = useState(false);
   const [seen, setSeen] = useState(false);
-  useInView(root, '0px 0px -30% 0px');
+  useInView(root);
 
   useEffect(() => {
     const el = canvas.current!;
@@ -48,10 +48,10 @@ export function Quote() {
 
   const word = (f: Form) => <button type="button" aria-pressed={form === f} onClick={() => { setTouched(true); setForm(f); }}>{f}</button>;
   return (
-    <section className="quote" ref={root} aria-label="In short">
+    <div className="hero__quote" ref={root}>
       <p className="hand"><span>I work between</span><span>{word('numbers')}, {word('people')}</span><span>and {word('execution')}.</span></p>
       <canvas ref={canvas} aria-hidden="true" />
-    </section>
+    </div>
   );
 }
 
@@ -67,7 +67,7 @@ export function Footer() {
     <footer className="foot" id="contact">
       <div className="foot__row">
         <p className="statement">Let’s build something.</p>
-        <ul className="links"><li>Menu</li><li><a href="#allyourss">Allyourss</a></li><li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#home">Back to top</a></li></ul>
+        <ul className="links"><li>Menu</li><li><a href="#work">Work</a></li><li><a href="#cases">Case studies</a></li><li><a href="#about">About</a></li><li><a href="#home">Back to top</a></li></ul>
         <ul className="links"><li>Contact</li><li><a href={`mailto:${PROFILE.email}`}>Email</a></li><li><button type="button" onClick={copy}><span role="status">{copied || 'Copy email'}</span></button></li><li><a href={PROFILE.linkedin} target="_blank" rel="noreferrer">LinkedIn<span className="sr-only"> (opens in a new tab)</span></a></li></ul>
       </div>
       <p className="foot__word" aria-hidden="true">deevij</p>

@@ -1,14 +1,12 @@
 import React, { useEffect } from 'react';
 import { About } from './components/About';
 import { Ask } from './components/Ask';
-import { Footer, Quote } from './components/Close';
+import { Footer } from './components/Close';
 import { Dock } from './components/Dock';
-import { Graph } from './components/Graph';
 import { Hero } from './components/Hero';
 import { Loader } from './components/Loader';
 import { Places } from './components/Places';
-import { Venture } from './components/Venture';
-import { Wall } from './components/Wall';
+import { Cases } from './components/Cases';
 import { Work } from './components/Work';
 import { scrollToTarget, useSmoothScroll } from './lib/motion';
 
@@ -36,18 +34,15 @@ export default function App() {
 
   return (
     <>
-      <a className="skip" href="#allyourss">Skip to content</a>
+      <a className="skip" href="#work">Skip to content</a>
       <Dock />
       <main>
         <Hero />
         <Places />
-        <Venture />
-        <Wall />
         <Work />
+        <Cases />
         <Ask />
         <About />
-        <Graph />
-        <Quote />
       </main>
       <Footer />
       <div className="haze haze--top" aria-hidden="true" />

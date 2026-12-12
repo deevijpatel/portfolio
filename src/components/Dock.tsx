@@ -5,8 +5,8 @@ import { useTheme } from '../lib/theme';
 
 const ITEMS: [string, string, IconName][] = [
   ['home', 'Home', 'home'],
-  ['allyourss', 'Allyourss', 'bag'],
   ['work', 'Work', 'work'],
+  ['cases', 'Case studies', 'deck'],
   ['about', 'About', 'user'],
   ['skills', 'Skills', 'layers'],
 ];
@@ -36,7 +36,7 @@ export function Dock() {
       <div className={compact ? 'dock is-compact' : 'dock'}>
         <nav className="dock__nav glass" aria-label="Main">
           {ITEMS.map(([id, label, icon]) => (
-            <a key={id} href={`#${id}`} aria-current={active === id ? 'true' : undefined}>
+            <a key={id} href={`#${id}`} data-tip={label} aria-current={active === id ? 'true' : undefined}>
               <Icon name={icon} /><span className="dock__label"><span>{label}</span></span>
             </a>
           ))}

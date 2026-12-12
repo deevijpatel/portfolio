@@ -10,8 +10,11 @@ const PATHS = {
   replay: 'M4 12a8 8 0 1 0 3-6M4 4v5h5',
   up: 'M12 20V5M5 12l7-7 7 7',
   out: 'M7 17 17 7M8 7h9v9',
-  list: 'M4 5h16v6H4zM4 15h16v5H4z',
-  grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+  close: 'M6 6l12 12M18 6 6 18',
+  plus: 'M12 5v14M5 12h14',
+  deck: 'M3 5h18v11H3zM12 16v4M8 20h8',
+  left: 'M15 5l-7 7 7 7',
+  right: 'm9 5 7 7-7 7',
 };
 export type IconName = keyof typeof PATHS;
 

@@ -14,12 +14,15 @@ const SHAPES: React.ReactNode[] = [
   <><rect x="10" y="132" width="80" height="28" rx="8" /><rect x="18" y="102" width="64" height="26" rx="8" /></>,
 ];
 
+/** Soft colours, in the spirit of the brand's candles and bath salts. */
+const COLORS = ['#7fa37a', '#f29fb3', '#b6a1e6', '#f3bd5c', '#83cfb4', '#f5a27c', '#8fb7ea', '#e98aa0', '#a5c97a', '#d9a7e8'];
+
 export function Products() {
   return (
     <div className="shelf" aria-hidden="true">
       {SHAPES.map((shape, i) => (
         <span className="shelf__spot" key={i}>
-          <span className="shelf__item"><svg viewBox="0 0 100 160">{shape}</svg></span>
+          <span className="shelf__item"><svg viewBox="0 0 100 160" style={{ color: COLORS[i] }}>{shape}</svg></span>
         </span>
       ))}
     </div>

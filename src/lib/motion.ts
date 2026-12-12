@@ -80,3 +80,6 @@ export function useInView(ref: RefObject<Element | null>, rootMargin = '0px 0px 
 }
 
 export { gsap, ScrollTrigger };
+
+/** Holds the page still while a dialog is open, so the wheel scrolls the dialog. */
+export const pauseScroll = (paused: boolean) => (paused ? lenis?.stop() : lenis?.start());

@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { Avatar } from './Avatar';
+import portrait from '../assets/deevij-cutout.webp';
+import { HeroQuote } from './Close';
+import { Network } from './Graph';
 import { Icon } from './Icon';
 import { Vapor } from './Vapor';
 import { Weather } from './Weather';
@@ -19,22 +21,26 @@ export function Hero() {
   return (
     <section className="hero" id="home" tabIndex={-1}>
       <Weather />
+      <Network />
       <div className="hero__left">
         <h1><span className="sr-only">Deevij Patel: {PROFILE.roles.join(', ')}</span><Vapor phrases={PROFILE.roles} /></h1>
         <div className="hero__buttons">
           <a className="btn btn--liquid" href="#about"><span>About me</span></a>
           <a className="btn btn--shine" href="#work">See my work <Icon name="out" /></a>
         </div>
+        <ul className="hero__intro">
+          {PROFILE.intro.map((item, i) => (
+            <li key={item.title} className={open === i ? 'is-open' : ''}>
+              <button type="button" aria-expanded={open === i} onClick={() => { setTouched(true); setOpen(i); }}>{item.title}</button>
+              <div className="fold" inert={open !== i}><p>{item.text}</p></div>
+            </li>
+          ))}
+        </ul>
       </div>
-      <Avatar />
-      <ul className="hero__intro">
-        {PROFILE.intro.map((item, i) => (
-          <li key={item.title} className={open === i ? 'is-open' : ''}>
-            <button type="button" aria-expanded={open === i} onClick={() => { setTouched(true); setOpen(i); }}>{item.title}</button>
-            <div className="fold" inert={open !== i}><p>{item.text}</p></div>
-          </li>
-        ))}
-      </ul>
+      <figure className="hero__photo">
+        <img src={portrait} alt="Deevij Patel" width={506} height={960} fetchPriority="high" decoding="async" />
+      </figure>
+      <HeroQuote />
     </section>
   );
 }

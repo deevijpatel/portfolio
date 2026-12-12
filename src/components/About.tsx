@@ -43,8 +43,10 @@ export function About() {
       <ol className="journey">
         {JOURNEY.map((j) => <li key={j.place}><b>{j.role}</b><span>{j.place}</span><span>{j.city}</span><span>{j.years}</span></li>)}
       </ol>
-      <h3 className="title">My stack</h3>
-      <ul className="stack">{TOOLS.map((t) => <li key={t}>{t}</li>)}</ul>
+      <div id="skills" tabIndex={-1}>
+        <h3 className="title">My stack</h3>
+        <ul className="stack">{TOOLS.map((t) => <li key={t}>{t}</li>)}</ul>
+      </div>
     </section>
   );
 }
