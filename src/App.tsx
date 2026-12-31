@@ -1,11 +1,11 @@
 import React, { useEffect } from 'react';
 import { About } from './components/About';
-import { Ask } from './components/Ask';
 import { Footer } from './components/Close';
 import { Dock } from './components/Dock';
 import { Hero } from './components/Hero';
 import { Loader } from './components/Loader';
 import { Places } from './components/Places';
+import { Campus } from './components/Campus';
 import { Cases } from './components/Cases';
 import { Work } from './components/Work';
 import { scrollToTarget, useSmoothScroll } from './lib/motion';
@@ -41,7 +41,7 @@ export default function App() {
         <Places />
         <Work />
         <Cases />
-        <Ask />
+        <Campus />
         <About />
       </main>
       <Footer />

@@ -16,14 +16,14 @@ Personal portfolio site (React 19 + TypeScript + Vite 6 + Tailwind CSS v4, GSAP 
 
 ## Architecture
 
-- **Content lives in data, not components.** `src/data/portfolioData.ts` holds most copy, typed by `src/types.ts`, and follows the owner's resume. Never invent achievements. A few resume figures are repeated as labels in `About.tsx`.
+- **Content lives in data, not components.** `src/data/portfolioData.ts` holds most copy, typed by `src/types.ts`, and follows the owner's resume. Never invent achievements.
 - **One page.** `src/App.tsx` stacks the sections and turns `#section` links into Lenis scrolls. The site is deliberately low on words: prefer a drawing or a number to a sentence.
 - **Motion.** `src/lib/motion.ts`: GSAP + ScrollTrigger for scrubbed work (`useMotion`, which handles reduced motion and cleanup), Lenis for smooth scroll, and `useInView`, which adds `is-in` so CSS can run entrances. Do not add a second animation library.
 - **Canvases.** `Sphere.tsx`, `Graph.tsx` and `src/lib/numeralField.ts` (closing section) stop when off screen and draw one still frame under reduced motion.
 - **Adding a project.** Extend `Project['id']` in `types.ts`, add artwork in `ProjectArt.tsx`, a `.plate--<id>` colour in `index.css`, and its pop-up text in `DETAILS`. Invented chart data must be labelled "Illustrative".
-- **Adding a case study.** Append to `CASE_STUDIES` in `portfolioData.ts`. Put the deck PDF and slide images (1280x720 webp) under `public/case-studies/`. Pop-ups for both use `Story.tsx`.
-- **Ask box.** `Ask.tsx` matches keywords against `ANSWERS`; there is no model behind it.
-- **Styling.** Tokens are at the top of `src/index.css`, followed by one block per section. Dark theme via `data-theme` on `<html>`, set before paint in `index.html`. Breakpoints: 768px and 900px.
+- **Adding a case study.** Append to `CASE_STUDIES` in `portfolioData.ts`. Put the deck PDF, if there is one, and the brand logo (the card cover) under `public/case-studies/`. Cards are in `Cases.tsx`, their popup in `CaseSheet.tsx`; keep the copy short. Project pop-ups use `Story.tsx`.
+- **At Masters' Union.** `Campus.tsx` reads `CAMPUS` in `portfolioData.ts`: a pinned strip that slides sideways from 900px up, a swipe row on phones and under reduced motion. Photos flip to their pointers. Add a chapter by adding to the data.
+- **Styling.** Tokens are at the top of `src/index.css`, followed by one block per section. There is no theme switch: the hero, campus strip, loader and footer carry `data-theme="dark"`, everything between sits on light grey (`--page`), and the dock takes the tone of whatever is behind it. Breakpoints: 768px and 900px.
 - **Entrance styles** must only hide things inside `prefers-reduced-motion: no-preference`.
 - **Path alias.** `@/` resolves to the repo root (not `src/`).
 

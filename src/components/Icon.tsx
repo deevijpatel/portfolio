@@ -6,15 +6,12 @@ const PATHS = {
   work: 'M3 8h18v12H3zM8 8V5h8v3M3 13h18',
   user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3-7 8-7s8 3 8 7',
   layers: 'm12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5',
-  moon: 'M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z',
   replay: 'M4 12a8 8 0 1 0 3-6M4 4v5h5',
-  up: 'M12 20V5M5 12l7-7 7 7',
   out: 'M7 17 17 7M8 7h9v9',
   close: 'M6 6l12 12M18 6 6 18',
   plus: 'M12 5v14M5 12h14',
+  campus: 'M2 9l10-5 10 5-10 5zM6 11.5V16c3 3 9 3 12 0v-4.5M22 9v6',
   deck: 'M3 5h18v11H3zM12 16v4M8 20h8',
-  left: 'M15 5l-7 7 7 7',
-  right: 'm9 5 7 7-7 7',
 };
 export type IconName = keyof typeof PATHS;
 

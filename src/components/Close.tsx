@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { PROFILE } from '../data/portfolioData';
 import { prefersReducedMotion, useInView } from '../lib/motion';
 import { FORMS, Form, NumeralField } from '../lib/numeralField';
-import { THEME_EVENT } from '../lib/theme';
 
 /** The handwritten line, with a field of numerals that draws whichever word is chosen. */
 export function HeroQuote() {
@@ -26,15 +25,12 @@ export function HeroQuote() {
     });
     const move = (e: PointerEvent) => f?.setPointer({ x: e.clientX, y: e.clientY });
     const leave = () => f?.setPointer(null);
-    const recolor = () => f?.recolor();
     observer.observe(el);
     el.addEventListener('pointermove', move, { passive: true });
     el.addEventListener('pointerleave', leave);
-    window.addEventListener(THEME_EVENT, recolor);
     return () => {
       observer.disconnect(); resize.disconnect();
       el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', leave);
-      window.removeEventListener(THEME_EVENT, recolor);
       f?.destroy(); field.current = null;
     };
   }, []);
@@ -64,7 +60,7 @@ export function Footer() {
   }, [copied]);
   const copy = () => navigator.clipboard.writeText(PROFILE.email).then(() => setCopied('Copied'), () => setCopied('Couldn’t copy'));
   return (
-    <footer className="foot" id="contact">
+    <footer className="foot" data-theme="dark" id="contact">
       <div className="foot__row">
         <p className="statement">Let’s build something.</p>
         <ul className="links"><li>Menu</li><li><a href="#work">Work</a></li><li><a href="#cases">Case studies</a></li><li><a href="#about">About</a></li><li><a href="#home">Back to top</a></li></ul>

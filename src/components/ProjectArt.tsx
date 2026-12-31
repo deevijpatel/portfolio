@@ -1,12 +1,9 @@
 import React, { useRef, useState } from 'react';
-import { Products } from './Products';
 import { Sphere } from './Sphere';
 import { Project } from '../types';
 import { useInView } from '../lib/motion';
 
 const order = (i: number) => ({ '--i': i }) as React.CSSProperties;
-
-const Shelf = () => <Products />;
 
 const Patients = () => <Sphere />;
 
@@ -66,7 +63,7 @@ function Observations() {
   );
 }
 
-const ART: Record<Project['id'], () => React.ReactNode> = { allyourss: Shelf, tresvista: Entities, '32bytes': Thread, automation: LookThrough, meds2village: Patients, research: Observations };
+const ART: Record<Project['id'], () => React.ReactNode> = { tresvista: Entities, '32bytes': Thread, automation: LookThrough, meds2village: Patients, research: Observations };
 
 /** Artwork drawn from a project's own facts. */
 export function ProjectArt({ id }: { id: Project['id'] }) {

@@ -24,7 +24,7 @@ export function Loader() {
 
   if (stage === 'gone') return null;
   return (
-    <div className={`loader loader--${stage}`} aria-hidden="true">
+    <div className={`loader loader--${stage}`} data-theme="dark" aria-hidden="true">
       <div className="calc"><output>{String(n).padStart(3, '0')}</output>{KEYS.map((k, i) => <i key={k} className={Math.floor(n / 7) % 16 === (i * 5) % 16 ? 'is-down' : ''}>{k}</i>)}</div>
     </div>
   );

@@ -19,7 +19,7 @@ export function Hero() {
   }, [touched]);
 
   return (
-    <section className="hero" id="home" tabIndex={-1}>
+    <section className="hero" data-theme="dark" id="home" tabIndex={-1}>
       <Weather />
       <Network />
       <div className="hero__left">

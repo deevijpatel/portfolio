@@ -11,7 +11,11 @@ import team from '../assets/allyourss/team.jpg';
 import sorting from '../assets/meds2village/sorting.jpg';
 import camp from '../assets/meds2village/camp.jpg';
 import certificate from '../assets/research/certificate.jpg';
-import { CaseStudy, Chapter, Detail, Place, Project } from '../types';
+import pitch from '../assets/masters-union/agrinex-pitch.webp';
+import cheque from '../assets/masters-union/agrinex-cheque.webp';
+import sportsEvent from '../assets/masters-union/sports-event.webp';
+import xlri from '../assets/masters-union/sports-xlri.webp';
+import { CampusChapter, CaseStudy, Detail, Place, Project } from '../types';
 
 // Facts and figures here follow the resume. Keep it that way: no invented numbers.
 
@@ -40,10 +44,6 @@ export const PLACES: Place[] = [
 
 export const PROJECTS: Project[] = [
   {
-    id: 'allyourss', title: 'Allyourss', line: 'A dropshipping brand, built from zero.', role: 'Co-founder', year: '2026', focus: ['Founder’s Office'],
-    stats: [{ value: '₹2L+', label: 'revenue' }, { value: '2', label: 'months' }, { value: '46%', label: 'gross margin' }, { value: '10+', label: 'products' }],
-  },
-  {
     id: '32bytes', title: '32bytes', line: 'Untangling delivery at an agency.', role: 'Client servicing and operations', year: '2025–26', focus: ['Founder’s Office'],
     stats: [{ value: '25%', label: 'faster turnaround' }, { value: '30%', label: 'fewer escalations' }, { value: '10%', label: 'better retention' }, { value: '15%', label: 'growth, Loudon Star Realty' }],
   },
@@ -65,16 +65,6 @@ export const PROJECTS: Project[] = [
   },
 ];
 
-export const JOURNEY: Chapter[] = [
-  { role: 'Co-founder', place: 'Allyourss', city: 'Gurugram', years: '2026' },
-  { role: 'Technology and Business Management', place: 'Masters’ Union', city: 'Gurugram', years: '2026–27' },
-  { role: 'Client Servicing and Operations', place: '32bytes', city: 'Kolkata', years: '2025–26' },
-  { role: 'Analyst II, CFO Office', place: 'TresVista', city: 'Bengaluru', years: '2023–25' },
-  { role: 'Finance and Banking Intern', place: 'Skipper', city: 'Kolkata', years: '2022' },
-  { role: 'BBA Finance, 9.01 CGPA', place: 'Christ University', city: 'Bengaluru', years: '2020–23' },
-  { role: 'Founder', place: 'Meds2Village', city: 'Kolkata', years: '2018–20' },
-];
-
 export const TOOLS = ['Excel', 'PitchBook', 'FactSet', 'Bloomberg', 'Tracxn', 'Source Scrub', 'Concur', 'Canoe', 'QuickBooks', 'Bill.com'];
 
 /** Hubs and what hangs off them in the skill graph. */
@@ -85,29 +75,7 @@ export const SKILLS: Record<string, string[]> = {
   Founding: ['Meta ads', 'Pop-up stalls', 'Website', 'Decisions'],
 };
 
-export const ANSWERS = [
-  { ask: 'Why hire you for finance?', words: ['finance', 'fund', 'analyst', 'tresvista', 'money'], reply: 'I reported on a $20B+ portfolio and was rated in the top 1%.' },
-  { ask: 'Why hire you for a Founder’s Office?', words: ['founder', 'chief', 'staff', 'office', 'strategy', 'operations', '32bytes'], reply: 'I’ve founded, sold and run delivery: ₹2L+ in two months, 25% faster turnaround.' },
-  { ask: 'What is Allyourss?', words: ['allyourss', 'dropship', 'brand', 'business', 'startup'], reply: 'My dropshipping brand for organic wellness and bath care. 46% gross margin.' },
-  { ask: 'What do you do for fun?', words: ['fun', 'hobby', 'sport', 'tennis', 'free'], reply: 'Table tennis. I won the Masters’ Union tournament in 2026.' },
-];
-
 export const DETAILS: Record<Project['id'], Detail> = {
-  allyourss: {
-    place: 'Masters’ Union, Gurugram', period: 'Jun – Oct 2026',
-    context: 'A D2C and B2B brand for organic wellness and bath care: candles, fragrance bars, bath salts and more.',
-    did: [
-      'Built and scaled the brand across 10+ organic wellness products.',
-      'Generated ₹2L+ in revenue within two months, at a 46% gross margin.',
-      'Sold across channels: built the website, ran Meta ads and launched pop-up stalls.',
-    ],
-    tools: ['Meta Ads', 'Website', 'Pop-up retail'],
-    link: { href: 'https://allyourss.com', label: 'allyourss.com' },
-    media: [
-      { src: stall, alt: 'The Allyourss pop-up stall at Masters’ Union: candles, bath salts and fragrance bottles on the counter.', caption: 'our pop-up stall', width: 495, height: 880 },
-      { src: team, alt: 'The team at the Allyourss stall on the night of the sale.', caption: 'the team, sale night', width: 660, height: 880 },
-    ],
-  },
   tresvista: {
     place: 'TresVista Analytics, Bengaluru', period: 'Sep 2023 – Apr 2025',
     context: 'Analyst II in CFO Office Services, a global financial services team for private equity funds and investment banks.',
@@ -172,25 +140,114 @@ export const DETAILS: Record<Project['id'], Detail> = {
   },
 };
 
-const deck = (n: number) => Array.from({ length: n }, (_, i) => `/case-studies/gostops/${i + 1}.webp`);
-
 export const CASE_STUDIES: CaseStudy[] = [
   {
-    id: 'gostops', title: 'Project Counterseason', org: 'goSTOPS One Day Challenge', role: 'Team of five', year: '2026',
-    line: 'Filling a hostel chain’s beds in the monsoon months.', badge: 'Top 10 of 94 teams',
-    cover: deck(1)[0], focus: ['Founder’s Office', 'Finance'],
-    stats: [{ value: '51.4%', label: 'Jul–Sep occupancy, up from 27.5% (modelled)' }, { value: '₹8.79 Cr', label: 'extra bed revenue, illustrative' }, { value: '10/94', label: 'teams, finalist' }],
-    detail: {
-      place: 'Masters’ Union live project with goSTOPS', period: '2026',
-      context: 'goSTOPS runs about 30 hostels. Its beds sit emptiest from July to September, so the brief was to close that monsoon revenue gap. Our team of five reached the top 10 of 94 teams.',
-      did: [
-        'Problem: July–September occupancy sits at about 27.5%, so revenue per available bed falls to roughly ₹300, against ₹775 at peak.',
-        'Strategy: three new reasons to stay, sold by date rather than destination. Blocks sells weekday cohort stays to colleges and employers, Landing Pad offers 21/30/45-night stays to people relocating, and Drylands moves up to 15% of beds to drier seasonal markets.',
-        'Numbers: an illustrative 5,000-bed case lifts occupancy to 51.4% and adds ₹8.79 Cr of bed revenue, or ₹3.74 Cr after costs, gated by a five-property pilot before any scale-up.',
-      ],
-      tools: ['Market sizing', 'Unit economics', 'Go-to-market'],
-      link: { href: '/case-studies/gostops-counterseason.pdf', label: 'Open the deck (PDF)' },
-      slides: deck(17),
-    },
+    id: 'gostops', category: 'Live project · goSTOPS', title: 'Project Counterseason', year: '2026',
+    line: 'Filling a hostel chain’s empty monsoon beds.',
+    cover: '/case-studies/gostops-logo.svg',
+    role: 'Team of five · Masters’ Union',
+    lede: 'A plan to fill goSTOPS hostels from July to September, when demand drops.',
+    badges: ['Top 10 of 94 teams', '27.5% → 51.4% occupancy, modelled', '₹3.74 Cr contribution, modelled'],
+    skills: ['Market sizing', 'Unit economics', 'Go-to-market'],
+    link: { href: '/case-studies/gostops-counterseason.pdf', label: 'View the deck' },
+    context: 'In the monsoon, revenue per available bed falls to about ₹300, against ₹775 at peak.',
+    stepsLabel: 'What we proposed',
+    steps: [
+      'Blocks: weekday group stays for colleges and employers.',
+      'Landing Pad: 21, 30 or 45-night stays for people moving city.',
+      'Drylands: up to 15% of beds in drier, in-season places.',
+    ],
+  },
+  {
+    id: 'crunchables', category: 'Go-to-market · Wow! Momo', title: 'WOW! Crunchables', year: '2026',
+    line: 'A new crunchy snack for a momo brand.',
+    cover: '/case-studies/wow-momo-logo.webp',
+    role: 'Team project',
+    lede: 'A launch plan for a ready-to-cook snack you can air-fry, bake or shallow-fry.',
+    badges: ['91 / 100, best of five categories we scored', '12–27% below selected frozen snacks per 100 g', '₹129 hero pack'],
+    skills: ['Consumer research', 'Pricing', 'Go-to-market'],
+    link: { href: '/case-studies/wow-crunchables.pdf', label: 'View the deck' },
+    context: 'In our survey, 79% chose snacks on taste, yet 46% wanted something healthier, lighter or less oily afterwards.',
+    stepsLabel: 'What we proposed',
+    steps: [
+      'Product: launch Hot Garlic and Schezwan, then Tandoori Masala.',
+      'Price: packs at ₹79, ₹129 and ₹199.',
+      'Launch: pilot on quick commerce and scale only if people buy again.',
+    ],
+  },
+  {
+    id: 'perfora', category: 'Growth strategy · D2C', title: 'Perfora', year: '2026',
+    line: 'Growing website revenue without leaning on more ads.',
+    cover: '/case-studies/perfora-logo.svg',
+    role: 'Team project',
+    lede: 'A six-month plan to grow the website revenue that actually gets delivered.',
+    badges: ['₹3 Cr → ₹6 Cr a month, projected'],
+    skills: ['Funnel analysis', 'Revenue modelling', 'Retention'],
+    context: 'Website revenue sat near ₹3 crore a month. More ad spend had barely moved it, and many orders were lost at checkout or the doorstep.',
+    stepsLabel: 'What we proposed',
+    steps: [
+      'Fix the leaks: checkout, cancellations and returned orders.',
+      'Earn more per customer: bigger baskets and repeat purchases.',
+      'Then scale ads in stages, only while delivery targets hold.',
+    ],
+  },
+];
+
+/** The strip in "At Masters' Union". Each photograph flips to its pointers. */
+export const CAMPUS: CampusChapter[] = [
+  {
+    id: 'agrinex', tag: 'Venture · VIP Pre-Seed', title: 'AgriNex', short: 'AgriNex',
+    line: 'A B2B hydroponic farming startup we built, pitched and got funded.',
+    big: { value: '₹1L', label: 'pre-seed, won' },
+    chips: ['50+ kitchens validated', '19 soft commitments', 'Team of 4'], role: 'Co-founder',
+    photos: [
+      {
+        src: pitch, width: 939, height: 653, caption: 'pitching AgriNex', heading: 'The pitch',
+        alt: 'Deevij in a black suit pitching AgriNex on stage, beside a slide about a one-acre site in Sonipat.',
+        points: ['Pitched AgriNex in Masters’ Union’s VIP Pre-Seed challenge.', 'The plan: a 1-acre site in Sonipat with 12,000 plants.', 'Start with one crop, to test yield and buyer demand first.'],
+      },
+      {
+        src: cheque, width: 1200, height: 1040, caption: 'the ₹1 lakh cheque', heading: 'The build',
+        alt: 'The four-member AgriNex team holding a one lakh rupee VIP Pre Seed cheque from Masters’ Union.',
+        points: ['The idea: a steadier supply of fresh produce for restaurant kitchens.', 'Tested demand with 50+ kitchens and got 19 soft commitments.', 'Won ₹1 lakh in pre-seed funding.'],
+      },
+    ],
+  },
+  {
+    id: 'allyourss', tag: 'Dropshipping · Jun – Oct 2026', title: 'Allyourss', short: 'Allyourss',
+    line: 'A D2C and B2B brand for organic wellness and bath care, built from zero.',
+    big: { value: '₹2L+', label: 'in two months' },
+    chips: ['46% gross margin', '10+ products'], role: 'Co-founder',
+    link: { href: 'https://allyourss.com', label: 'allyourss.com' },
+    photos: [
+      {
+        src: stall, width: 495, height: 880, caption: 'our pop-up stall', heading: 'Selling it',
+        alt: 'The Allyourss pop-up stall at Masters’ Union: candles, bath salts and fragrance bottles on the counter.',
+        points: ['Built the website.', 'Ran the Meta ads.', 'Launched pop-up stalls.'],
+      },
+      {
+        src: team, width: 660, height: 880, caption: 'the team, sale night', heading: 'What it did',
+        alt: 'The team at the Allyourss stall on the night of the sale.',
+        points: ['Built and scaled 10+ organic wellness products: candles, fragrance bars, bath salts and more.', 'Made ₹2L+ in revenue within two months, at a 46% gross margin.'],
+      },
+    ],
+  },
+  {
+    id: 'sports', tag: 'Operations · Events', title: 'Sports Club', short: 'Sports Club',
+    line: 'Hosting and managing sport on campus and between colleges.',
+    big: { value: '1 of 8', label: 'core members' },
+    chips: ['8 internal events', '3 inter-college events'], role: 'Core member',
+    photos: [
+      {
+        src: sportsEvent, width: 1280, height: 853, caption: 'game day with the college', heading: 'On campus',
+        alt: 'About thirty Masters’ Union students on an indoor court after a sports event, with college flags behind them.',
+        points: ['One of 8 core members of the Sports Club.', 'Hosted and managed 8 internal college sports events.'],
+      },
+      {
+        src: xlri, width: 900, height: 1600, caption: 'trophy at XLRI', heading: 'Between colleges',
+        alt: 'Deevij and three teammates holding a gold trophy in front of the stage at XLRI.',
+        points: ['Hosted and managed 3 inter-college events.'],
+      },
+    ],
   },
 ];
